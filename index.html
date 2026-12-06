@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정태호 · Drive & Automation Engineer</title>
+<meta name="description" content="Industrial Engineering × Software × AI — 산업 현장의 문제를 이해하고 소프트웨어로 해결하는 엔지니어 정태호의 포트폴리오">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0a0a0b;--card:#131416;--card2:#191a1d;--line:#25272b;--text:#f2f2f3;--mute:#8e9299;--acc:#ff5a2c;--acc2:#ffb26b}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+[data-lang=ko] .en,[data-lang=en] .ko{display:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+nav .logo{font-weight:800;letter-spacing:.08em;white-space:nowrap}nav .logo i{color:var(--acc);font-style:normal}
+nav ul{display:flex;gap:20px;list-style:none;font-size:14px;color:var(--mute);margin-left:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a:hover{color:var(--text)}
+#lang{border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap}
+#lang:hover{border-color:var(--acc)}
+
+/* hero */
+header{position:relative;padding:84px 0 70px;overflow:hidden}
+header:before{content:"";position:absolute;inset:0;background:radial-gradient(640px 360px at 88% 8%,rgba(255,90,44,.2),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/52px 52px;opacity:.5;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
+.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.tag{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:var(--acc2);border:1px solid rgba(255,178,107,.35);border-radius:99px;padding:4px 14px;margin-bottom:20px}
+h1{font-size:clamp(34px,5.6vw,62px);line-height:1.14;font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:18px;font-size:15px;font-weight:600}.role span{color:var(--mute);font-weight:400}
+.lead{margin-top:14px;max-width:560px;color:var(--mute);font-size:clamp(15px,1.8vw,17.5px)}
+.cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:11px 19px;border-radius:10px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:var(--card);transition:.2s;display:inline-flex;gap:8px;align-items:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
+.venn text{fill:var(--text);font-weight:700;text-anchor:middle}
+.venn .c{fill-opacity:.1;stroke-width:1.6}
+.stats{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stats div{background:var(--card);padding:20px 18px}
+.stats strong{display:block;font-size:clamp(20px,3vw,28px);font-weight:800}
+.stats div>span{font-size:13px;color:var(--mute)}
+
+/* common */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:12.5px;letter-spacing:.2em;color:var(--acc);font-weight:700}
+h2{font-size:clamp(25px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin:8px 0 12px}
+.sub{color:var(--mute);max-width:680px;margin-bottom:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.25s}
+.card h3{font-size:18px;margin-bottom:8px;line-height:1.35}
+.card p,.card li{font-size:14.5px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chips span{font-size:12px;padding:3px 10px;border-radius:99px;background:#1d1f23;color:#c6cad1;border:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{font-size:13.5px;padding:7px 15px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:.2s}
+.filters button.on{background:var(--text);color:#000;border-color:var(--text);font-weight:700}
+.ico{display:inline-flex;width:42px;height:42px;border-radius:11px;align-items:center;justify-content:center;background:rgba(255,90,44,.12);color:var(--acc);margin-bottom:14px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.on{opacity:1;transform:none}
+[hidden]{display:none!important}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.about .big{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.55}
+.about .big b{color:var(--acc2)}
+.about p+p{margin-top:14px}.about .txt{color:var(--mute)}
+.flow{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.flow div{padding:22px;background:var(--card);border-right:1px solid var(--line)}.flow div:last-child{border:0}
+.flow small{color:var(--acc);font-weight:700;letter-spacing:.12em;font-size:12px}
+.flow h3{font-size:17px;margin:4px 0 6px}.flow p{font-size:14px;color:var(--mute)}
+
+/* expertise bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bento,.proj,.progs,.certs,.side{grid-auto-rows:1fr} /* 같은 섹션의 카드는 모두 같은 크기 */
+.bento .card{grid-column:span 2}
+.bento .card small{font-size:11.5px;letter-spacing:.14em;color:var(--acc2);font-weight:700}
+.bento .card:hover{border-color:#3a3d43}
+
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.pc{grid-column:span 2;text-align:left;display:flex;flex-direction:column;cursor:pointer}
+.pc.drive{background:linear-gradient(140deg,#1d1512,var(--card) 55%);padding:28px}
+.pc.drive h3{font-size:21px}
+.pc:hover,.pc:focus-visible{border-color:var(--acc);transform:translateY(-3px);outline:0}
+.pc small{font-size:11.5px;letter-spacing:.12em;color:var(--acc2);font-weight:700;margin-bottom:6px}
+.pc .meta{font-size:13px;color:var(--mute);margin-bottom:8px}
+.pc .more{margin-top:auto;padding-top:16px;font-size:13px;color:var(--acc);font-weight:600}
+dialog{margin:auto;width:min(720px,calc(100% - 24px));max-height:88vh;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:0;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
+.dlg{padding:30px}.dlg small{color:var(--acc2);font-weight:700;letter-spacing:.12em;font-size:12px}
+.dlg h3{font-size:24px;margin:4px 0 6px;padding-right:36px}.dlg .meta{color:var(--mute);font-size:14px}
+.dlg h4{font-size:13px;letter-spacing:.12em;color:var(--acc);margin:22px 0 8px}
+.dlg p,.dlg li{font-size:15px;color:#c9cdd3}.dlg ul{padding-left:18px}
+#close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:36px;height:36px;border-radius:50%;background:#26282c;display:flex;align-items:center;justify-content:center;z-index:2}
+
+/* global */
+.global{display:grid;grid-template-columns:1.5fr .9fr;gap:28px;align-items:center}
+.map{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+.map svg{display:block;width:100%}
+.map text{fill:var(--text);font-size:15px;font-weight:600}
+.loc{list-style:none}.loc li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.loc li:last-child{border:0}.loc b{display:block}.loc span{font-size:14px;color:var(--mute)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:8px;flex:none}.dot.g{background:#d0d3d8}
+
+/* programs */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden;margin-bottom:14px}
+.feat>div{padding:30px}
+.shot{background:repeating-linear-gradient(135deg,#17181b 0 14px,#1b1c20 14px 28px);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#5d626a;font-size:13px;min-height:180px;border-radius:10px;border:1px dashed #33363b}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:10px;aspect-ratio:16/10}
+.feat .shot img{border-radius:0;aspect-ratio:auto}
+.feat .shot{border-radius:0;border:0;border-left:1px solid var(--line);min-height:300px;padding:0}
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.progs .card{display:flex;flex-direction:column}.progs .shot{margin-bottom:16px;min-height:150px}
+.st{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:6px;margin-bottom:8px}
+.st.done{background:rgba(80,200,120,.14);color:#6fdc98}.st.improving{background:rgba(255,178,107,.14);color:var(--acc2)}.st.planning{background:#24262a;color:#a9adb5}
+.card ul.f{padding-left:17px;margin-top:8px}
+.km{margin-top:14px;display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
+.dm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dm span{font-size:13px;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:9px;background:#17181b;color:#c6cad1}
+
+/* ai */
+.ai{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
+.ai blockquote{font-size:clamp(20px,2.6vw,27px);font-weight:700;line-height:1.5;border-left:3px solid var(--acc);padding-left:20px}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:15px 0;border-bottom:1px solid var(--line)}
+.steps li:before{content:"0" counter(s);color:var(--acc);font-weight:800;font-size:14px;padding-top:2px}
+.steps b{display:block}.steps span{font-size:14px;color:var(--mute)}
+.steps li:last-child{border:0}.steps li.v b{color:var(--acc2)}
+
+/* training */
+.train{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.train div{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.train svg{color:var(--acc);margin-top:2px}.train b{display:block}.train span{font-size:14px;color:var(--mute)}
+
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.job{position:relative;margin-bottom:38px}
+.job:before{content:"";position:absolute;left:-26px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.job.now:before{background:var(--acc);box-shadow:0 0 0 6px rgba(255,90,44,.18)}
+.job time{font-size:13px;color:var(--acc2);font-weight:600}
+.job .era{font-size:11px;letter-spacing:.14em;font-weight:700;color:#000;background:var(--acc2);border-radius:5px;padding:1px 7px;margin-left:8px}
+.job .era.g{background:#3a3d43;color:#d6d9de}
+.job h3{font-size:20px;margin:2px 0}.job h3 small{font-size:14px;color:var(--mute);font-weight:400;margin-left:6px}
+.job>p{color:var(--mute);font-size:15px}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:10px}
+summary{cursor:pointer;padding:12px 16px;font-size:14.5px;font-weight:600}
+details ul{list-style:none;padding:0 16px 14px}
+details li{font-size:14px;color:var(--mute);padding:8px 0;border-top:1px solid var(--line)}details li b{color:var(--text);font-weight:600}
+
+/* certs */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.certs h3{font-size:13px;letter-spacing:.14em;color:var(--acc);margin-bottom:10px}
+.certs li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}
+.certs li>span{color:var(--mute);font-size:13px;white-space:nowrap}
+
+/* side */
+.side{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.side div{border:1px solid var(--line);border-radius:12px;padding:16px}
+.side b{display:block;font-size:15px}.side span{font-size:13px;color:var(--mute)}
+
+footer{padding:80px 0 46px;border-top:1px solid var(--line);text-align:center}
+footer p{color:var(--mute)}footer .cta{justify-content:center}
+footer small{display:block;margin-top:44px;color:#565a61;font-size:12.5px}
+#top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.25s;z-index:15}
+#top.on{opacity:1;pointer-events:auto}
+
+@media(max-width:980px){
+  .bento .card,.bento .card.w,.pc,.pc.drive{grid-column:span 3}
+  .progs{grid-template-columns:1fr 1fr}.side{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:760px){
+  .hero,.about,.global,.feat,.km,.ai,.train{grid-template-columns:1fr}
+  .venn{max-width:340px;margin:0 auto}
+  header{padding:56px 0 50px}section{padding:60px 0}
+  .stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid var(--line)}
+  .bento .card,.bento .card.w,.pc,.pc.drive{grid-column:span 6}
+  .bento,.proj,.progs,.certs{grid-auto-rows:auto}
+  .progs,.certs{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}
+  .feat .shot{border-left:0;border-top:1px solid var(--line);min-height:200px}
+  .map text{display:none}.btn{flex:1 1 40%;justify-content:center}
+  nav .wrap{gap:12px}nav ul{gap:14px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* ===== 테마: Clean Light (시안 A) ===== */
+/* 공통: 하드코딩된 주황색을 테마 강조색으로 */
+.ico{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+.job.now:before{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent)}
+.tag{color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 45%,transparent)}
+h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acc)}
+#map path[stroke-dasharray]{stroke:var(--acc)}
+#map circle[fill="#ff5a2c"]{fill:var(--acc)}
+#map circle[stroke="#ff5a2c"]{stroke:var(--acc)}
+.venn rect{stroke:var(--acc)}
+.dot{background:var(--acc)}
+#top{background:var(--acc)}
+/* 시안 A — Clean Light : 화이트 · 네이비 · 일렉트릭 블루 */
+:root{--bg:#f6f7f9;--card:#fff;--card2:#fff;--line:#e2e6ec;--text:#0e1726;--mute:#5b6576;--acc:#0057ff;--acc2:#0057ff}
+nav{background:rgba(246,247,249,.86)}
+header:before{background:radial-gradient(760px 420px at 85% 0%,rgba(0,87,255,.11),transparent 70%),radial-gradient(500px 300px at 0% 100%,rgba(0,87,255,.05),transparent 70%);opacity:1;-webkit-mask-image:none;mask-image:none}
+.tag{background:#fff}
+.btn{background:#fff}.btn.p{color:#fff}
+.card{box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.08)}
+.chips span{background:#f1f4f8;color:#2c3648;border-color:#e2e6ec}
+.filters button{background:#fff}.filters button.on{background:var(--text);color:#fff;border-color:var(--text)}
+.pc.drive{background:linear-gradient(140deg,#edf3ff,#fff 60%)}
+.shot{background:repeating-linear-gradient(135deg,#f2f4f7 0 14px,#edf0f4 14px 28px);border-color:#d3d9e2;color:#8a93a3}
+.dm span{background:#f6f7f9;color:#2c3648}
+.job .era{background:var(--acc);color:#fff}.job .era.g{background:#e3e7ee;color:#3a4558}
+.st.done{background:#e6f6ec;color:#1b7a43}.st.improving{background:#e8efff;color:#0047d1}.st.planning{background:#eef0f3;color:#556070}
+.dlg p,.dlg li{color:#2c3648}#close{background:#eef0f3}
+footer small{color:#98a1ae}
+.venn circle:nth-of-type(1){fill:#0e1726;stroke:#0e1726}
+.venn circle:nth-of-type(2){fill:#0057ff;stroke:#0057ff}
+.venn circle:nth-of-type(3){fill:#00a3ff;stroke:#00a3ff}
+.venn rect{fill:#fff}
+#map path:first-child{stroke:#c7cdd6}
+#map circle[fill="#f2f2f3"]{fill:var(--text)}#map circle[stroke="#f2f2f3"]{stroke:var(--text)}
+.dot.g{background:var(--text)}
+</style>
+</head>
+<body id="home">
+
+<nav><div class="wrap">
+  <a class="logo" href="#home">JEONG TAEHO<i>.</i></a>
+  <ul>
+    <li><a href="#about" data-en="About">소개</a></li>
+    <li><a href="#expertise" data-en="Expertise">기술 역량</a></li>
+    <li><a href="#projects" data-en="Projects">프로젝트</a></li>
+    <li><a href="#software" data-en="Software">개발 프로그램</a></li>
+    <li><a href="#ai">AI</a></li>
+    <li><a href="#career" data-en="Career">경력</a></li>
+    <li><a href="#contact" data-en="Contact">연락처</a></li>
+  </ul>
+  <button id="lang" aria-label="Switch language">EN</button>
+</div></nav>
+
+<!-- 1. HERO -->
+<header><div class="wrap">
+  <div class="hero">
+    <div>
+      <span class="tag">INDUSTRIAL ENGINEERING × SOFTWARE × AI</span>
+      <h1 data-en="I run motors on site,<br><em>and cut work with code.</em>">현장에서 모터를 돌리고,<br><em>코드로 일을 줄입니다.</em></h1>
+      <p class="role">정태호 Jeong Taeho <span>· Drive &amp; Automation Engineer</span></p>
+      <p class="lead" data-en="I started as a PLC control engineer and now handle sizing, tuning, commissioning and technical support for motors, gear units and inverters. I also design and build the software that removes repetitive work from the field and the office.">PLC 제어설계로 시작해, 지금은 모터·감속기·인버터의 사양 선정부터 튜닝, 시운전, 기술지원까지 맡고 있습니다. 현장과 사무실의 반복 업무는 직접 프로그램을 기획·개발해 해결합니다.</p>
+      <div class="cta">
+        <a class="btn p" href="#projects" data-en="Key Projects">주요 프로젝트</a>
+        <a class="btn" href="#software" data-en="Software">개발 프로그램</a>
+        <a class="btn" href="#expertise" data-en="Expertise">기술 역량</a>
+        <a class="btn" href="#career" data-en="Career &amp; Contact">경력 및 연락처</a>
+      </div>
+    </div>
+    <svg class="venn" viewBox="0 0 420 400" role="img" aria-label="PLC · Motor & Drive · Software & AI">
+      <circle class="c" cx="150" cy="140" r="118" fill="#e8e8ea" stroke="#e8e8ea"/>
+      <circle class="c" cx="270" cy="140" r="118" fill="#ff5a2c" stroke="#ff5a2c"/>
+      <circle class="c" cx="210" cy="250" r="118" fill="#ffb26b" stroke="#ffb26b"/>
+      <text x="112" y="112" font-size="17">PLC</text>
+      <text class="ko" x="112" y="134" font-size="14">산업자동화</text><text class="en" x="112" y="134" font-size="13">Factory Automation</text>
+      <text x="308" y="112" font-size="17">Motor &amp; Drive</text>
+      <text class="ko" x="308" y="134" font-size="14">현장 기술지원</text><text class="en" x="308" y="134" font-size="13">Field Support</text>
+      <text x="210" y="312" font-size="17">Software &amp; AI</text>
+      <text class="ko" x="210" y="334" font-size="14">업무자동화</text><text class="en" x="210" y="334" font-size="13">Work Automation</text>
+      <rect x="140" y="166" width="140" height="52" rx="12" fill="#0a0a0b" stroke="#ff5a2c"/>
+      <text x="210" y="188" font-size="15">Engineering</text><text x="210" y="207" font-size="13" style="font-weight:400">Problem Solver</text>
+    </svg>
+  </div>
+  <div class="stats">
+    <div><strong>2020~</strong><span data-en="In control &amp; automation">제어·자동화 현장 경력</span></div>
+    <div><strong>PLC → Drive</strong><span data-en="From control logic to the drivetrain">제어 로직부터 구동부까지</span></div>
+    <div><strong data-en="US · IN · VN">미국 · 인도 · 베트남</strong><span data-en="Overseas project countries">해외 프로젝트 국가</span></div>
+    <div><strong data-en="6 in-house tools">업무 프로그램 6종</strong><span data-en="Planned and built by myself">직접 기획·개발</span></div>
+  </div>
+</div></header>
+
+<!-- 2. ABOUT -->
+<section id="about"><div class="wrap">
+  <span class="eyebrow">ABOUT ME</span>
+  <h2 data-en="An engineer who understands the shop floor and solves with software">산업 현장의 문제를 이해하고, 소프트웨어로 해결하는 엔지니어</h2>
+  <div class="about reveal">
+    <p class="big" data-en="Not just a service engineer, not just a developer. I connect <b>control</b>, <b>drives</b> and <b>software</b> to solve one problem end to end.">서비스 엔지니어만도, 개발자만도 아닙니다. <b>제어</b>와 <b>구동</b>, <b>소프트웨어</b>를 이어 하나의 문제를 끝까지 해결합니다.</p>
+    <div class="txt">
+      <p data-en="I built my foundation writing PLC programs and HMI screens for display and battery equipment, and commissioning them on site. Today, in the engineering department of a global drive manufacturer, I size motors, gear units and inverters, tune them, and support customers through commissioning and troubleshooting.">디스플레이·2차전지 장비의 PLC 프로그램과 HMI를 개발하고 현장에서 시운전하며 기본기를 쌓았습니다. 현재는 글로벌 드라이브 제조사 한국법인 기술부에서 모터·감속기·인버터의 사양 선정과 튜닝, 시운전, 트러블슈팅을 담당합니다.</p>
+      <p data-en="Because I know how the PLC thinks, I can read what the drive is doing — and because I write code, I turn what I learn into tools the whole team can use.">PLC가 어떻게 동작하는지 알기에 드라이브의 거동을 읽을 수 있고, 코드를 다루기에 그렇게 배운 것을 팀 전체가 쓰는 도구로 만듭니다.</p>
+    </div>
+  </div>
+  <div class="flow reveal">
+    <div><small>01 · CONTROL</small><h3>Industrial Automation &amp; PLC</h3><p data-en="Control logic, HMI, communication and safety for production equipment.">생산 설비의 제어 로직, HMI, 통신, Safety.</p></div>
+    <div><small>02 · MOTION</small><h3>Drive &amp; Motion Control</h3><p data-en="Sizing, tuning and commissioning of motors, gear units and inverters.">모터·감속기·인버터의 선정, 튜닝, 시운전.</p></div>
+    <div><small>03 · SOFTWARE</small><h3>Software &amp; AI Automation</h3><p data-en="Tools built with Python, web tech and generative AI to remove repetitive work.">Python·웹·생성형 AI로 반복 업무를 없애는 도구 개발.</p></div>
+  </div>
+</div></section>
+
+<!-- 3. EXPERTISE (데이터: SKILLS) -->
+<section id="expertise"><div class="wrap">
+  <span class="eyebrow">CORE EXPERTISE</span>
+  <h2 data-en="Skills, and what they solve in the field">기술과, 그 기술이 현장에서 해결하는 문제</h2>
+  <div class="filters" data-target="#skills">
+    <button class="on" data-f="all" data-en="All">전체</button>
+    <button data-f="drive">Drive &amp; Motion</button>
+    <button data-f="vendor">Drive Products</button>
+    <button data-f="plc">PLC &amp; FA</button>
+    <button data-f="sw">Software &amp; AI</button>
+  </div>
+  <div class="bento" id="skills"></div>
+</div></section>
+
+<!-- 4. PROJECTS (데이터: PROJECTS) -->
+<section id="projects"><div class="wrap">
+  <span class="eyebrow">FEATURED PROJECTS</span>
+  <h2 data-en="Key industrial projects">주요 산업 프로젝트</h2>
+  <p class="sub" data-en="Recent drive engineering work and earlier PLC engineering work. Click a card for details.">최근의 Drive Engineering과 그 바탕이 된 PLC Engineering 프로젝트입니다. 카드를 누르면 상세 내용을 볼 수 있습니다.</p>
+  <div class="filters" data-target="#projlist">
+    <button class="on" data-f="all" data-en="All">전체</button>
+    <button data-f="drive">Drive Engineering</button>
+    <button data-f="plc">PLC Engineering</button>
+    <button data-f="overseas" data-en="Overseas">해외</button>
+  </div>
+  <div class="proj" id="projlist"></div>
+</div></section>
+
+<!-- 5. GLOBAL (데이터: PLACES) -->
+<section id="global"><div class="wrap">
+  <span class="eyebrow">GLOBAL EXPERIENCE</span>
+  <h2 data-en="Projects across borders">국경을 넘는 프로젝트</h2>
+  <div class="global reveal">
+    <div class="map"><svg id="map" viewBox="0 0 1000 480" role="img" aria-label="World map of project locations"></svg></div>
+    <ul class="loc" id="places"></ul>
+  </div>
+</div></section>
+
+<!-- 6. SOFTWARE (데이터: PROGRAMS) -->
+<section id="software"><div class="wrap">
+  <span class="eyebrow">SOFTWARE &amp; AUTOMATION</span>
+  <h2 data-en="Tools I planned and built myself">직접 기획하고 개발한 프로그램</h2>
+  <p class="sub" data-en="Repetitive work found in the field and the office, turned into tools the team actually uses.">현장과 사무실에서 반복되는 일을 발견하면, 팀이 실제로 쓰는 도구로 만듭니다.</p>
+  <div id="feat"></div>
+  <div class="progs" id="progs"></div>
+  <div class="card km reveal">
+    <div>
+      <span class="st planning" data-en="Planning">기획 단계</span>
+      <h3>Knowledge Management &amp; Process Improvement</h3>
+      <p data-en="Building a tool is only half the job. I am designing a user-experience survey for new hires using the support system, based on the DeLone &amp; McLean IS Success Model, to drive feedback-based improvements, work standardization and knowledge sharing.">프로그램을 만드는 데서 끝내지 않습니다. 신규 입사자의 업무지원 시스템 사용 경험을 조사하기 위해 DeLone &amp; McLean 정보시스템 성공모델을 검토해 설문을 설계하고, 사용자 피드백 기반의 개선과 업무 표준화, 기술 지식 공유로 이어가고 있습니다.</p>
+    </div>
+    <div class="dm">
+      <span data-en="System Quality">시스템 품질</span><span data-en="Information Quality">정보 품질</span><span data-en="Service Quality">서비스 품질</span>
+      <span data-en="Use">사용도</span><span data-en="User Satisfaction">사용자 만족도</span><span data-en="Net Benefits">순편익</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7. AI -->
+<section id="ai"><div class="wrap">
+  <span class="eyebrow">AI-POWERED ENGINEERING</span>
+  <h2 data-en="AI as an engineering tool">AI는 엔지니어의 도구입니다</h2>
+  <div class="ai reveal">
+    <div>
+      <blockquote data-en="I don't build AI models. I use generative AI, grounded in industrial automation expertise, to build things faster and solve real problems.">AI 모델을 만드는 사람이 아니라, 산업자동화 전문성 위에서 생성형 AI를 실제 업무와 프로그램 개발에 쓰는 엔지니어입니다.</blockquote>
+      <div class="chips" style="margin-top:24px"><span>ChatGPT</span><span>Claude · Claude Code</span><span>OpenAI Codex</span><span>AI API</span></div>
+    </div>
+    <ol class="steps">
+      <li><div><b data-en="Planning">프로그램 기획</b><span data-en="Turn a field problem into requirements and a UI concept.">현장의 문제를 요구사항과 화면 구성으로 정리합니다.</span></div></li>
+      <li><div><b data-en="Building">코드 작성과 개선</b><span data-en="Write and refine code with Claude Code and Codex.">Claude Code, Codex로 코드를 작성하고 다듬습니다.</span></div></li>
+      <li><div><b data-en="Data &amp; documents">데이터 분석 · 문서 표준화</b><span data-en="Support technical data analysis and standardize technical documents.">기술 데이터 분석을 보조하고 기술문서를 표준화합니다.</span></div></li>
+      <li><div><b data-en="Automation">반복 업무 자동화</b><span data-en="Replace manual, repeated steps with programs.">사람이 반복하던 절차를 프로그램으로 대체합니다.</span></div></li>
+      <li class="v"><div><b data-en="Engineer's verification">엔지니어의 직접 검증</b><span data-en="Everything AI produces is reviewed and verified by me before use.">AI가 만든 결과는 반드시 직접 검토하고 검증한 뒤 사용합니다.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<!-- 8. TRAINING (데이터: TRAINING) -->
+<section id="training"><div class="wrap">
+  <span class="eyebrow">TECHNICAL TRAINING &amp; DOCUMENTATION</span>
+  <h2 data-en="Making complex technology easy to understand">복잡한 기술을 이해하기 쉽게</h2>
+  <p class="sub" data-en="Customer training and technical documents are part of the job — knowledge only matters when it reaches the person at the machine.">고객사 교육과 기술문서 제작도 업무의 일부입니다. 지식은 설비 앞에 선 사람에게 전달될 때 의미가 있습니다.</p>
+  <div class="train reveal" id="train"></div>
+</div></section>
+
+<!-- 9. CAREER -->
+<section id="career"><div class="wrap">
+  <span class="eyebrow">CAREER TIMELINE</span>
+  <h2 data-en="Career path">걸어온 길</h2>
+  <div class="tl" style="margin-top:28px">
+    <div class="job now reveal">
+      <time data-en="2024.04 — Present">2024.04 — 현재</time><span class="era">DRIVE ENGINEERING</span>
+      <h3><span data-en="Global drive manufacturer, Korea">글로벌 드라이브 제조사 한국법인</span> <small data-en="Engineering Department">기술부</small></h3>
+      <p data-en="Sizing of motors, gear units and inverters; parameter setup, tuning and commissioning; field and remote technical support; customer training; in-house tool development.">모터·감속기·인버터 사양 선정, 파라미터 설정·튜닝·시운전, 현장 및 원격 기술지원, 고객 기술교육, 사내 업무 프로그램 개발</p>
+    </div>
+    <div class="job reveal">
+      <time>2022.01 — 2024.03</time><span class="era g">PLC ENGINEERING</span>
+      <h3 data-en="Display equipment maker <small>Control Design Team</small>">디스플레이 장비 제조사 <small>제어설계팀</small></h3>
+      <p data-en="Mitsubishi PLC development, HMI design, demo machine development and commissioning, subcontractor management.">Mitsubishi PLC 프로그램 개발, HMI 작화, Demo기 개발 및 시운전, 외주관리</p>
+      <details><summary data-en="5 projects">프로젝트 5건</summary><ul>
+        <li><b data-en="Company S (Vietnam) — ELB ink sealing">S사 베트남 법인 ELB Ink Sealing</b> — <span data-en="automation spec, PLC program, commissioning">자동화 사양 협의, PLC 프로그램, 시운전</span></li>
+        <li><b data-en="PLC–device communication / PLC program standardization">PLC–대응기기 통신 / PLC 프로그램 표준화</b> — RS232 · RS485 · Socket</li>
+        <li><b data-en="Company S standard A/B Loader">S사 표준 A/B Loader</b> — <span data-en="PLC programming">PLC 프로그램 작성</span></li>
+        <li><b>Ink Sealing Demo</b> — Servo CAM, Servo Tuning, Vision Interface, GOT</li>
+        <li><b>Robot-PLC Demo</b> — <span data-en="planning, motor sizing, EPSON robot program and PLC interface">기획, 모터 사양 선정, EPSON 로봇 프로그램 및 PLC 통신</span></li>
+      </ul></details>
+    </div>
+    <div class="job reveal">
+      <time>2020.06 — 2022.01</time><span class="era g">PLC ENGINEERING</span>
+      <h3 data-en="Control engineering company <small>Development Team</small>">제어 전문 엔지니어링사 <small>개발팀</small></h3>
+      <p data-en="PLC programs and HMI (GOT, Proface) for display and battery equipment; commissioning and production support.">디스플레이·2차전지 장비의 PLC 프로그램 개발과 HMI(GOT, Proface) 작화, 시운전 및 생산 대응</p>
+      <details><summary data-en="9 projects">프로젝트 9건</summary><ul>
+        <li><b data-en="Company C (China) — display oven equipment">중국 C사 디스플레이 Oven 설비</b> — <span data-en="spec review, HMI modification">장비 사양 파악, Touch 수정</span></li>
+        <li><b data-en="Company S — display lamination equipment">S사 디스플레이 라미네이션 설비</b> — Proface, CIM, RS485</li>
+        <li><b data-en="Company S (India) — autoclave retrofit">S사 인도 법인 Autoclave 개조</b> — CIM QUAL, Socket</li>
+        <li><b data-en="Urethane dispenser">우레탄 주입기</b> — <span data-en="3-axis servo program, HMI">3축 서보 프로그램, Touch 개발</span></li>
+        <li><b data-en="Company L — display CO Feeder &amp; 2-stage Turn">L사 디스플레이 CO Feeder &amp; 2단 Turn</b> — GOT</li>
+        <li><b data-en="Company V (China) — display 6G Half CF line">중국 V사 디스플레이 6G Half CF Line</b> — GOT, CIM</li>
+        <li><b data-en="Company S — battery back-end logistics line">S사 2차전지 후단물류 라인</b> — <span data-en="setup and production support">셋업 및 생산 대응</span></li>
+        <li><b data-en="Company L — display panel loader inverter unit">L사 디스플레이 Panel Loader 반전기</b> — PLC, ECS, Pilz Safety</li>
+        <li><b data-en="Company S — battery cell packing equipment">S사 2차전지 Cell Packing 설비</b> — GOT, Pilz Safety</li>
+      </ul></details>
+    </div>
+    <div class="job reveal">
+      <time>2018.09 — 2019.02</time>
+      <h3 data-en="Semiconductor gas monitoring company">반도체 가스 모니터링 장비사</h3>
+      <p data-en="Installation and maintenance of gas monitoring systems (GMS) in semiconductor fabs, controller hook-up, technical sales.">반도체 Fab의 GMS·가스감지기 설치 및 유지보수, Controller Hook-up, 기술영업</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10. CERTIFICATIONS -->
+<section id="certs"><div class="wrap">
+  <span class="eyebrow">EDUCATION &amp; CERTIFICATIONS</span>
+  <h2 data-en="Education and certifications">학력 및 자격</h2>
+  <div class="certs reveal" style="margin-top:24px">
+    <div class="card"><h3>EDUCATION</h3><ul>
+      <li><div data-en="Myongji University<br>B.S. Electronic Engineering">명지대학교<br>전자공학과 학사</div><span>2011–2018</span></li>
+      <li><div data-en="Robot club Signal Warrior — LabVIEW robot design, robot soccer">로봇동아리 시그널워리어 — LabVIEW 로봇 설계, 로봇축구 대회</div><span>2016–2017</span></li>
+    </ul></div>
+    <div class="card"><h3>CERTIFICATIONS</h3><ul>
+      <li><div data-en="Engineer Electricity (전기기사)">전기기사</div><span>2019.05</span></li>
+      <li><div data-en="Gas Facility Safety Manager">가스사용시설안전관리자</div><span>2019.08</span></li>
+      <li><div data-en="Computer Specialist Level 1">컴퓨터활용능력 1급</div><span>2016.10</span></li>
+      <li><div>TOEIC Speaking IH (150)</div><span>2024.01</span></li>
+    </ul></div>
+    <div class="card"><h3>TRAINING</h3><ul>
+      <li><div data-en="Hyundai Robotics — Robot operation (basic, intermediate)">현대로보틱스 로봇 조작교육 (초급·중급)</div><span>2022.07</span></li>
+      <li><div data-en="Hyundai Robotics — Robot maintenance">현대로보틱스 로봇 보수교육</div><span>2022.08</span></li>
+      <li><div data-en="Hyundai Robotics — Robot PLC &amp; HMI">현대로보틱스 로봇 PLC·HMI 교육</div><span>2022.12</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<!-- 11. SIDE -->
+<section id="side"><div class="wrap">
+  <span class="eyebrow">SIDE PROJECTS</span>
+  <h2 data-en="After hours" style="font-size:24px;margin-bottom:22px">퇴근 후에 만드는 것들</h2>
+  <div class="side reveal">
+    <div><b data-en="Saju app">사주 앱</b><span data-en="Four-pillars fortune reading">생년월일시 기반 사주 풀이</span></div>
+    <div><b data-en="Blood test app">혈액검사 앱</b><span data-en="Record and visualize results">검사 결과 기록 및 시각화</span></div>
+    <div><b data-en="Graph diary">그래프 일기</b><span data-en="A diary kept as graphs">하루를 그래프로 남기는 일기</span></div>
+    <div><b data-en="Personal web tools">개인 웹 프로그램</b><span data-en="Small tools for everyday use">일상에 필요한 도구 개발</span></div>
+    <div><b data-en="Drums">드럼</b><span data-en="Band and live performances">밴드 활동과 공연</span></div>
+  </div>
+</div></section>
+
+<!-- 12. CONTACT -->
+<footer id="contact"><div class="wrap">
+  <span class="eyebrow">CONTACT</span>
+  <h2 data-en="Get in touch">연락처</h2>
+  <p data-en="Questions about drives, automation or the tools on this page are always welcome.">드라이브, 자동화, 그리고 이 페이지의 프로그램에 대한 이야기는 언제든 환영합니다.</p>
+  <div class="cta" id="links"></div>
+  <small>© Jeong Taeho · Drive &amp; Automation Engineer</small>
+</div></footer>
+
+<button id="top" aria-label="Back to top"></button>
+<dialog id="dlg"><button id="close" aria-label="Close"></button><div class="dlg" id="dlgbody"></div></dialog>
+
+<script>
+/* =====================================================================
+   수정 가이드 — 아래 데이터만 고치면 페이지에 반영됩니다.
+   · 글자는 ['한글', 'English'] 쌍으로 적습니다. (한 가지만 쓰려면 그냥 '문자열')
+   · CONFIG   : 연락처, 고객사 익명 처리
+   · SKILLS   : 기술 역량 카드
+   · PROJECTS : 프로젝트 카드 + 상세
+   · PLACES   : 세계지도 위치
+   · PROGRAMS : 개발 프로그램 (img 에 스크린샷 경로를 넣으면 표시)
+   · TRAINING : 기술교육/문서
+   ===================================================================== */
+const CONFIG = {
+  email: 'xogh554@naver.com',       // 예: 'name@example.com'  (비우면 버튼 숨김)
+  github: '',       // 예: 'https://github.com/아이디'
+  linkedin: '',     // 예: 'https://www.linkedin.com/in/아이디'
+  anonymize: true // true 로 바꾸면 고객사명 → 익명 표기(alias), 설비 규모(scale) 숨김
+};
+
+// cat: drive | vendor | plc | sw      w:true → 넓은 카드
+const SKILLS = [
+  {cat:'drive', w:1, icon:'sliders', name:['사양 선정','Drive Sizing'],
+   desc:['설비가 요구하는 가속·등속 운전조건에서 부하관성비와 부하율을 검토해 모터·감속기·인버터 조합을 선정합니다. 이론 계산과 실제 부하의 차이까지 확인합니다.','I size motor, gear unit and inverter combinations by checking inertia ratio and utilization under the required acceleration and constant-speed conditions — and compare calculation against actual load.'],
+   tags:['Motor','Gear Unit','Inverter','Inertia Ratio','Load Factor']},
+  {cat:'drive', w:1, icon:'activity', name:['모터·서보 튜닝과 위치제어','Tuning & Positioning'],
+   desc:['Stiffness, Jerk, Speed Gain을 조정해 저속 진동을 줄이고 정지 위치 정밀도를 높입니다. 외부 엔코더·레이저 거리계 기반 위치제어와 VFC / VFC n-Control / CFC 제어방식을 검토합니다.','I tune stiffness, jerk and speed gain to reduce low-speed vibration and improve stopping accuracy, using external encoders or laser distance sensors, and review VFC / VFC n-Control / CFC control modes.'],
+   tags:['Stiffness','Jerk','Speed Gain','External Encoder','Laser','VFC · CFC']},
+  {cat:'drive', icon:'wrench', name:['진단과 트러블슈팅','Diagnostics'],
+   desc:['인버터 Scope 데이터로 오버런과 이상 거동의 원인을 찾고, 브레이크와 전원 시스템 문제를 분석합니다.','I use inverter scope data to find the cause of overrun and abnormal behavior, and analyze brake and power-supply issues.'],
+   tags:['Scope','Overrun','Brake','Power System']},
+  {cat:'drive', icon:'layers', name:['Anti-sway · Skew Control','Anti-sway · Skew Control'],
+   desc:['스태커 크레인 등 대형 물류설비의 흔들림과 틀어짐 제어를 기술지원하고 교육자료로 정리합니다.','Technical support for sway and skew control on stacker cranes and large logistics equipment, turned into training material.'],
+   tags:['Stacker Crane','RGV']},
+  {cat:'drive', icon:'cpu', name:['인버터 설정 · 시운전','Setup & Commissioning'],
+   desc:['파라미터 설정부터 현장 시운전, 속도·위치제어 검증까지 설비가 실제로 돌아가는 순간을 책임집니다.','From parameter setup to on-site commissioning and verification of speed and position control.'],
+   tags:['Parameter','Speed','Position']},
+  {cat:'vendor', w:1, icon:'cpu', name:['드라이브 제품군','Drive Portfolio'],
+   desc:['최신 MOVI-C 플랫폼부터 현장에 깔려 있는 기존 세대 인버터까지 다루기 때문에, 신규 설비와 운영 중인 설비를 모두 지원할 수 있습니다.','I work with both the current MOVI-C platform and previous-generation inverters still running in plants, so I can support new and existing installations alike.'],
+   tags:['MOVI-C Modular','MOVI-C Technology','MOVI-C Controller','MOVIDRIVE MDX61B','MOVIDRIVE MDX90A','MOVITRAC advanced','MOVIMOT flexible','MOVIPRO Technology']},
+  {cat:'vendor', w:1, icon:'code', name:['엔지니어링 툴','Engineering Tools'],
+   desc:['사이징 툴로 구동부를 선정하고, MOVISUITE와 MOVITOOLS MotionStudio로 설정·튜닝·Scope 분석을 수행합니다.','Drive sizing with a sizing tool; setup, tuning and scope analysis with MOVISUITE and MOVITOOLS MotionStudio.'],
+   tags:['MOVISUITE','MOVITOOLS MotionStudio','Drive Sizing Tool']},
+  {cat:'plc', icon:'cpu', name:['PLC · HMI 개발','PLC & HMI'],
+   desc:['Mitsubishi Q/R 시리즈 PLC와 GOT·Proface HMI로 디스플레이·2차전지 장비를 개발하고 시운전했습니다. 프로그램과 화면 표준화도 수행했습니다.','Developed and commissioned display and battery equipment with Mitsubishi Q/R PLCs and GOT / Proface HMIs, including program and screen standardization.'],
+   tags:['Mitsubishi Q/R','GOT','Proface','Standardization']},
+  {cat:'plc', icon:'globe', name:['산업용 통신 · CIM','Communication & CIM'],
+   desc:['온도컨트롤러, BCR, 전자저울 등 대응기기와의 통신을 구현·표준화했고, 고객사 CIM 사양에 맞춘 인터페이스를 개발했습니다. 현재는 PLC–인버터 간 인터페이스 분석에 활용합니다.','Implemented and standardized communication with temperature controllers, barcode readers, scales and more, and built interfaces to customer CIM specs. Today this helps me analyze PLC–inverter interfaces.'],
+   tags:['RS232','RS485','Socket','PROFINET','CIM']},
+  {cat:'plc', icon:'activity', name:['모션 · 로봇 · Safety','Motion, Robot & Safety'],
+   desc:['Servo CAM 제어와 서보 튜닝, EPSON 로봇 프로그램 및 PLC 연동, Safety 프로그램 개발 경험이 있습니다.','Servo CAM control and tuning, EPSON robot programming with PLC interface, and safety program development.'],
+   tags:['Servo CAM','EPSON Robot','Safety Control']},
+  {cat:'sw', w:1, icon:'code', name:['업무 프로그램 개발','Tool Development'],
+   desc:['Python과 HTML/CSS/JavaScript로 보고서 작성, 문서 생성, 데이터 입력처럼 반복되는 업무를 대신하는 GUI·웹 프로그램을 만듭니다. JSON·CSV·Excel 데이터를 다루고 MkDocs로 기술문서 시스템을 구성합니다.','I build GUI and web tools with Python and HTML/CSS/JavaScript that take over repetitive work such as reports, document generation and data entry — handling JSON / CSV / Excel data and MkDocs-based documentation.'],
+   tags:['Python','HTML · CSS · JavaScript','JSON · CSV · Excel','MkDocs','GUI']},
+  {cat:'sw', w:1, icon:'zap', name:['AI 활용 개발','AI-assisted Development'],
+   desc:['ChatGPT, Claude Code, Codex를 기획·코딩·문서화에 활용해 개발 속도를 높이고, 결과는 엔지니어의 눈으로 직접 검증합니다.','I use ChatGPT, Claude Code and Codex for planning, coding and documentation to move faster — and verify every result myself.'],
+   tags:['ChatGPT','Claude Code','OpenAI Codex','AI API']}
+];
+
+// cat: 'drive' | 'plc' (+ 'overseas')   title: 실명, alias: 익명 표기
+const PROJECTS = [
+  {cat:['drive','overseas'], title:['H사 미국 타이어 공장 자동화 물류','Company H — US tire plant logistics'],
+   region:'Tennessee, USA', field:'Tire Manufacturing · Automated Logistics',
+   overview:['타이어 공장 자동화 물류설비(스태커 크레인, RGV) 구동 시스템의 기술지원 및 시운전 프로젝트.','Technical support and commissioning of drive systems for automated logistics (stacker cranes, RGVs) in a tire plant.'],
+   role:[['STC·RGV 기술지원 및 현장 시운전','Technical support and on-site commissioning for STCs and RGVs'],['주행·승강·포크축 제어 최적화','Optimization of travel, hoist and fork axes'],['인버터·엔코더·브레이크·전원 시스템 트러블슈팅','Troubleshooting of inverters, encoders, brakes and power system'],['해외 현장 기술지원','On-site support overseas']],
+   challenge:[['저속 구간의 진동','Vibration at low speed'],['고속 정지 시 오버런','Overrun when stopping from high speed'],['외부 엔코더 기반 위치제어의 안정화','Stable positioning with external encoders']],
+   tech:['MOVI-C Modular','MOVIDRIVE MDX61B','External Encoder','Ramp · Jerk Tuning','Scope'],
+   result:['저속 진동과 정지 오버런의 원인을 분석하고 가감속·Jerk 파라미터를 최적화하여 현장 시운전을 지원했습니다.','Analyzed the causes of low-speed vibration and stopping overrun, optimized ramp and jerk parameters, and supported commissioning on site.']},
+  {cat:['drive'], title:['S사 석유화학 플랜트 자동화 물류','Company S — petrochemical plant logistics'],
+   region:'South Korea', field:'Petrochemical · Automated Logistics',
+   overview:['대규모 석유화학 프로젝트의 자동화 물류설비 구동부 사양 검토 및 시운전 지원.','Drive specification review and commissioning support for automated logistics in a large petrochemical project.'],
+   role:[['모터 및 인버터 사양 검토','Review of motor and inverter specifications'],['Anti-sway 및 주행 제어 검토','Review of anti-sway and travel control'],['대형 물류설비 시운전 지원','Commissioning support for large logistics equipment'],['산업용 통신 및 전원 시스템 분석','Analysis of industrial communication and power system']],
+   challenge:[['이론 부하와 실제 부하의 차이 검증','Verifying the gap between calculated and actual load'],['크레인 주행 시 흔들림 제어','Sway control during crane travel'],['대규모 설비에서의 통신·전원 안정성','Communication and power stability at large scale']],
+   tech:['Drive Sizing','Load Analysis','Anti-sway','Industrial Network'],
+   result:['실제 부하와 이론 부하를 비교 분석해 사양을 검토하고 시운전을 지원했습니다.','Compared actual against calculated load to review the specification and supported commissioning.']},
+  {cat:['drive','overseas'], title:['H사 인도 완성차 공장','Company H — automotive plant, India'],
+   region:'Pune, India', field:'Automotive Manufacturing',
+   overview:['자동차 생산 물류설비의 구동 시스템 기술지원.','Technical support for drive systems in automotive production logistics.'],
+   role:[['인버터 및 산업용 통신 장애 분석','Analysis of inverter and industrial communication faults'],['외부 엔코더 및 위치제어 시스템 검토','Review of external encoder and positioning system'],['모터 튜닝','Motor tuning'],['해외 현장 및 원격 기술지원','On-site and remote support']],
+   challenge:[['정지 위치 정밀도 개선','Improving stopping accuracy'],['PLC–인버터 간 인터페이스 분석','Analyzing the PLC–inverter interface'],['통신 장애의 원인 규명','Finding the root cause of communication faults']],
+   tech:['Motor Tuning','External Encoder','PLC–Inverter Interface','Remote Support'],
+   result:['통신 장애와 위치제어 시스템을 분석하고 모터 튜닝으로 정지 위치 정밀도 개선을 지원했습니다.','Analyzed communication faults and the positioning system, and supported better stopping accuracy through motor tuning.']},
+  {cat:['drive'], title:['H사 국내 완성차 공장','Company H — automotive plant, Korea'],
+   region:'South Korea', field:'Automotive Manufacturing',
+   overview:['자동화 설비의 컨트롤러 및 인버터 장애 대응과 기술 교육.','Fault response for automation controllers and inverters, plus technical training.'],
+   role:[['컨트롤러 및 인버터 장애 분석','Fault analysis of controllers and inverters'],['해외 제조사와 기술 협의','Technical coordination with the overseas manufacturer'],['원격 기술지원','Remote technical support'],['Anti-sway · Skew Control 교육자료 제작','Training material on anti-sway and skew control']],
+   challenge:[['컨트롤러·인버터 장애의 원인 분석','Root-cause analysis of controller and inverter faults'],['Anti-sway·Skew Control 개념의 현장 전달','Explaining anti-sway and skew control to field staff']],
+   tech:['MOVI-C Controller','Anti-sway','Skew Control','Training'],
+   result:['장애를 분석해 제조사와 협의하고, 관련 제어 기술을 교육자료로 정리했습니다.','Analyzed faults, coordinated with the manufacturer, and documented the control concepts as training material.']},
+
+  {cat:['plc','overseas'], period:'2022.01 – 2022.06', title:['S사 베트남 법인 Ink Sealing 설비','Company S (Vietnam) — ink sealing equipment'],
+   region:'Vietnam', field:'Display Equipment',
+   overview:['ELB(Edge Lightening Block) Ink Sealing 설비의 자동화 사양 협의와 PLC 프로그램 개발.','Automation specification and PLC development for ELB ink sealing equipment.'],
+   role:[['CIM 미팅 및 자동화 사양 협의','CIM meetings and automation specification'],['MCC Master List 및 PLC 프로그램 작성','MCC master list and PLC program'],['Cell 반송 테스트 및 검증','Cell transfer test and verification'],['시운전','Commissioning']],
+   challenge:[['고객사 CIM 사양에 맞춘 인터페이스 구현','Implementing the interface to the customer CIM spec']],
+   tech:['Mitsubishi PLC','CIM','GOT'], result:['Cell 반송 테스트와 검증을 거쳐 시운전을 진행했습니다.','Completed cell transfer verification and commissioning.']},
+  {cat:['plc'], period:'2022.06 – 2022.08', title:['PLC 통신 · 프로그램 표준화','PLC Communication & Program Standardization'],
+   region:'South Korea', field:'Standardization',
+   overview:['PLC와 대응기기 간 통신 프로그램, 그리고 화면·프로그램 구조를 사내 표준으로 정리.','Standardized PLC–device communication programs and the HMI / program structure in-house.'],
+   role:[['온도컨트롤러 RS485, 트리거 컨트롤러·전자저울 RS232 통신 검증','Verified RS485 (temperature controller) and RS232 (trigger controller, scale) links'],['BCR·전력미터 Ethernet Socket 통신 검증','Verified Ethernet socket links to barcode readers and power meters'],['Auto/Manual/Recipe/Data/Monitor/Alarm 화면 및 PLC 프로그램 표준화','Standardized Auto/Manual/Recipe/Data/Monitor/Alarm screens and PLC program']],
+   challenge:[['기기마다 다른 프로토콜을 재사용 가능한 형태로 정리','Turning device-specific protocols into reusable blocks']],
+   tech:['Mitsubishi Q/R','RS232','RS485','Socket'], result:['대응기기별 통신 프로그램을 배선·테스트로 검증하고 표준화했습니다.','Verified each communication program by wiring and testing, then standardized it.']},
+  {cat:['plc'], period:'2022.12 – 2024.03', title:['Ink Sealing Demo · Robot-PLC Demo','Ink Sealing Demo · Robot-PLC Demo'],
+   region:'South Korea', field:'Demo Machine',
+   overview:['데모 장비를 기획 단계부터 프로그램 개발까지 수행.','Demo machines from planning through program development.'],
+   role:[['Servo CAM 제어 및 서보 모터 튜닝','Servo CAM control and servo tuning'],['Motion·Trigger Controller 테스트, Vision 인터페이스','Motion and trigger controller tests, vision interface'],['Hole, Line, Square, Notch 등 패턴 프로그램','Pattern programs: hole, line, square, notch'],['설계 및 모터 사양 선정, EPSON 로봇 프로그램과 PLC 통신','Design, motor sizing, EPSON robot program and PLC interface']],
+   challenge:[['패턴별 모션 정밀도 확보','Achieving motion accuracy for each pattern']],
+   tech:['Servo CAM','EPSON Robot','Vision','GOT'], result:['PLC와 드라이브를 함께 다루는 현재 커리어의 출발점이 된 프로젝트입니다.','The starting point of my current career across PLC and drives.']},
+  {cat:['plc','overseas'], period:'2020.11 – 2021.02', title:['S사 인도 법인 Autoclave 개조','Company S (India) — autoclave retrofit'],
+   region:'Noida, India', field:'Display Equipment',
+   overview:['Autoclave 설비 개조에 따른 HMI 개발과 CIM 대응.','HMI development and CIM work for an autoclave retrofit.'],
+   role:[['Proface Touch 프로그램 작화','Proface HMI design'],['CIM 사양 파악 및 QUAL 진행','CIM spec review and qualification'],['MCR–PLC Socket 통신 프로그램','MCR–PLC socket communication'],['셋업 및 생산 대응','Setup and production support']],
+   challenge:[['CIM QUAL 통과','Passing CIM qualification']],
+   tech:['Proface','CIM','Socket'], result:['CIM QUAL과 MFQ 2,000매를 진행했습니다.','Carried out CIM qualification and a 2,000-sheet MFQ run.']},
+  {cat:['plc'], period:'2020.08 – 2020.10', title:['S사 디스플레이 라미네이션 설비','Company S — display lamination equipment'],
+   region:'South Korea', field:'Display Equipment',
+   overview:['라미네이션 설비의 HMI 작화와 프로그램 개발.','HMI and program development for lamination equipment.'],
+   role:[['Proface Touch 작화, CIM 화면 구성','Proface HMI and CIM screens'],['온도컨트롤러–PLC RS485 통신 프로그램','RS485 link between temperature controller and PLC'],['시운전','Commissioning']],
+   challenge:[['온도컨트롤러 통신 구현','Implementing temperature controller communication']],
+   tech:['Proface','CIM','RS485'], result:['시운전까지 진행했습니다.','Completed through commissioning.']},
+  {cat:['plc'], period:'2021.08 – 2021.10', title:['L사 디스플레이 Panel Loader 반전기','Company L — display panel loader inverter unit'],
+   region:'South Korea', field:'Display Equipment',
+   overview:['Panel Loader 반전기의 PLC·Touch 프로그램 개발.','PLC and HMI development for a panel loader inverter unit.'],
+   role:[['PLC 프로그램 작성','PLC programming'],['ECS 사양 파악 및 프로그램 개발','ECS spec review and program'],['Pilz Safety 프로그램 개발','Pilz safety program'],['시운전','Commissioning']],
+   challenge:[['ECS 사양과 Safety 요구사항 동시 충족','Meeting ECS spec and safety requirements together']],
+   tech:['Mitsubishi PLC','ECS','Pilz Safety'], result:['시운전까지 진행했습니다.','Completed through commissioning.']},
+  {cat:['plc'], period:'2021.10 – 2022.01', title:['S사 2차전지 Cell Packing 설비','Company S — battery cell packing equipment'],
+   region:'South Korea', field:'Battery Equipment',
+   overview:['2차전지 Cell Packing 설비의 HMI와 Safety 프로그램 개발.','HMI and safety program for battery cell packing equipment.'],
+   role:[['GOT Touch 프로그램 작화','GOT HMI design'],['Pilz Safety 프로그램 개발','Pilz safety program'],['시운전','Commissioning']],
+   challenge:[['Safety 프로그램 개발','Developing the safety program']],
+   tech:['GOT','Pilz Safety'], result:['시운전까지 진행했습니다.','Completed through commissioning.']}
+];
+
+// 세계지도: lon(경도), lat(위도). lx/ly/anchor 는 라벨 위치 미세조정
+const PLACES = [
+  {lon:127, lat:36.5, base:1, lx:0, ly:-14, anchor:'middle', name:['대한민국','South Korea'], note:['석유화학·자동차·디스플레이·2차전지 프로젝트','Petrochemical, automotive, display and battery projects']},
+  {lon:-87.3, lat:36.5, lx:0, ly:-14, anchor:'middle', name:['미국 테네시','Tennessee, USA'], note:['타이어 공장 자동화 물류 — 시운전·기술지원','Tire plant logistics — commissioning and support']},
+  {lon:73.9, lat:18.5, lx:-12, ly:6, anchor:'end', name:['인도 푸네','Pune, India'], note:['자동차 생산 물류 — 현장·원격 기술지원','Automotive logistics — on-site and remote support']},
+  {lon:77.3, lat:28.5, lx:-12, ly:0, anchor:'end', name:['인도 노이다','Noida, India'], note:['디스플레이 설비 — CIM QUAL, 셋업','Display equipment — CIM qualification, setup']},
+  {lon:106, lat:21, lx:0, ly:26, anchor:'middle', name:['베트남','Vietnam'], note:['디스플레이 설비 — PLC 개발, 시운전','Display equipment — PLC development, commissioning']}
+];
+
+// status: 'done'(개발 완료) | 'improving'(개선 중) | 'planning'(기획 단계)
+// img: 스크린샷 경로 (예: 'img/portal.png'). 비워두면 자리표시 영역만 표시
+// featured:true → 맨 위 큰 카드
+const PROGRAMS = [
+  {featured:1, status:'improving', img:'img/portal.png', name:'Technical Portal',
+   desc:['기술지원 엔지니어의 업무 효율과 지식 관리를 위해 직접 기획·개발한 웹 기반 통합 업무지원 시스템. 흩어져 있던 기술자료와 업무 절차를 한 곳에 모아 검색할 수 있게 했습니다.','A web-based work-support system I planned and built for technical support engineers — technical documents and work procedures gathered in one searchable place.'],
+   features:[['Technical Manual · 검색 가능한 매뉴얼','Technical Manual — searchable'],['Report Builder · Training Agenda Builder 연동','Report Builder and Training Agenda Builder'],['월간 반복 업무 및 사내 시스템 업무 가이드','Guides for monthly routines and internal systems'],['업무 절차 표준화와 신규 입사자 적응 지원','Standardized procedures and onboarding support']],
+   tech:['HTML','CSS','JavaScript','MkDocs']},
+  {status:'done', img:'img/report.png', name:'Engineering Report Builder',
+   desc:['현장 기술지원·시운전 보고서를 빠르게 작성하는 웹 프로그램.','A web tool for writing field support and commissioning reports quickly.'],
+   features:[['프로젝트·지원 내용 입력, 이미지 삽입','Project and support details, images'],['실시간 미리보기와 PDF 출력','Live preview and PDF export'],['JSON 저장 / 불러오기','JSON save / load']],
+   tech:['JavaScript','html2canvas','jsPDF','JSON']},
+  {status:'done', img:'img/agenda.png', name:'Training Agenda Builder',
+   desc:['고객사 기술교육 일정과 프로그램을 만드는 웹 프로그램.','A web tool for building customer training schedules and programs.'],
+   features:[['OEM·설비보전 등 대상별 추천 일정','Recommended agendas by audience'],['교육 항목·시간표 편집','Editable topics and timetable'],['A4 미리보기, PDF 출력, 저장 / 불러오기','A4 preview, PDF export, save / load']],
+   tech:['HTML','CSS','JavaScript']},
+  {status:'done', img:'', name:'Product Specification Generator',
+   desc:['사양 선정 후 반복 작성하던 모터·감속기·인버터 제품사양서를 자동 생성합니다.','Generates the product specification sheets that follow every motor, gear unit and inverter sizing.'],
+   features:[['제품·사양 데이터 입력 → 문서 자동 생성','Product data in → document out'],['작성 양식 표준화','Standardized format'],['수작업 입력 오류 감소 목적','Aims to reduce manual entry errors']],
+   tech:['Python','Document Automation']},
+  {status:'done', img:'', name:'ERP Ecount Automation',
+   desc:['사내 ERP(Ecount)의 반복적인 데이터 입력을 자동화합니다.','Automates repetitive data entry in the company ERP (Ecount).'],
+   features:[['반복 입력 업무 자동화','Automated repetitive entry'],['업무 프로세스 개선','Process improvement']],
+   tech:['Python','Automation']},
+  {status:'done', img:'', name:'Engineering Specification Comparison Tool',
+   desc:['제품 대체·변경 시 기존 제품과 변경 제품의 사양을 비교하는 Excel 기반 도구.','An Excel-based tool that compares existing and replacement products.'],
+   features:[['모터·감속기·인버터·엔코더·케이블·외형 치수 비교','Motor, gear unit, inverter, encoder, cable and dimensions'],['변경값과 증감률 계산','Differences and change rates'],['OK / NG / 확인 필요 판정','OK / NG / Check verdict']],
+   tech:['Excel']}
+];
+
+const TRAINING = [
+  {icon:'users', t:['설비보전 담당자 기술교육','Training for maintenance engineers'], d:['자동차 제조사 설비보전 담당자 대상 인버터·모터 교육','Inverter and motor training for automotive maintenance staff']},
+  {icon:'sliders', t:['키패드 사용법 교육','Keypad operation'], d:['현장에서 바로 쓰는 키패드 조작 교육','Hands-on keypad training for the shop floor']},
+  {icon:'file', t:['파라미터 백업·복원 가이드','Parameter backup & restore guide'], d:['설비 정지 시간을 줄이기 위한 절차서','A procedure to shorten downtime']},
+  {icon:'wrench', t:['인버터 교체 절차 교육자료','Inverter replacement procedure'], d:['교체 작업을 단계별로 정리한 교육자료','Step-by-step replacement material']},
+  {icon:'book', t:['CAB11A / CBG21A 브로셔 제작','CAB11A / CBG21A brochures'], d:['제품 정보를 한눈에 보이도록 시각화','Product information visualized at a glance']},
+  {icon:'layers', t:['기술 매뉴얼 · 트러블슈팅 가이드','Manuals & troubleshooting guides'], d:['현장 엔지니어를 위한 정보 시각화와 문서화','Visualized information for field engineers']}
+];
+
+/* ============================ 이하 동작 코드 ============================ */
+const $ = s => document.querySelector(s);
+const T = v => Array.isArray(v) ? `<span class="ko">${v[0]}</span><span class="en">${v[1]}</span>` : v;
+const IC = {
+  cpu:'<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>',
+  activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  code:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+  globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/>',
+  sliders:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M16 13H8M16 17H8"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  zap:'<path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>',
+  wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>',
+  layers:'<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+  up:'<path d="M12 19V5M5 12l7-7 7 7"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>'
+};
+const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const chips = a => `<div class="chips">${a.map(t => `<span>${t}</span>`).join('')}</div>`;
+const li = a => `<ul>${a.map(x => `<li>${T(x)}</li>`).join('')}</ul>`;
+
+// 기술 역량
+$('#skills').innerHTML = SKILLS.map(s => `<div class="card reveal${s.w ? ' w' : ''}" data-cat="${s.cat}">
+  <span class="ico">${icon(s.icon)}</span><h3>${T(s.name)}</h3><p>${T(s.desc)}</p>${chips(s.tags)}</div>`).join('');
+
+// 프로젝트
+const pName = p => CONFIG.anonymize && p.alias ? p.alias : p.title;
+const pMeta = p => [p.region, p.period, !CONFIG.anonymize && p.scale ? T(p.scale) : ''].filter(Boolean).join(' · ');
+$('#projlist').innerHTML = PROJECTS.map((p, i) => `<div class="card pc reveal ${p.cat[0]}" data-cat="${p.cat.join(' ')}" data-i="${i}" tabindex="0" role="button">
+  <small>${p.cat[0] === 'drive' ? 'DRIVE ENGINEERING' : 'PLC ENGINEERING'} · ${p.field.toUpperCase()}</small>
+  <h3>${T(pName(p))}</h3><div class="meta">${pMeta(p)}</div><p>${T(p.overview)}</p>${chips(p.tech.slice(0, 4))}
+  <span class="more">${T(['상세 보기 →', 'View details →'])}</span></div>`).join('');
+const dlg = $('#dlg');
+function openProject(i) {
+  const p = PROJECTS[i];
+  $('#dlgbody').innerHTML = `<small>${p.field.toUpperCase()}</small><h3>${T(pName(p))}</h3><div class="meta">${pMeta(p)}</div>
+    <h4>${T(['프로젝트 개요', 'OVERVIEW'])}</h4><p>${T(p.overview)}</p>
+    <h4>${T(['담당 업무', 'MY ROLE'])}</h4>${li(p.role)}
+    <h4>${T(['기술적 과제', 'TECHNICAL CHALLENGES'])}</h4>${li(p.challenge)}
+    <h4>${T(['적용 기술', 'TECHNOLOGIES'])}</h4>${chips(p.tech)}
+    <h4>${T(['수행 결과', 'OUTCOME'])}</h4><p>${T(p.result)}</p>`;
+  dlg.showModal(); dlg.scrollTop = 0;
+}
+$('#projlist').addEventListener('click', e => { const c = e.target.closest('.pc'); if (c) openProject(c.dataset.i); });
+$('#projlist').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.pc'); if (c) { e.preventDefault(); openProject(c.dataset.i); } } });
+$('#close').innerHTML = icon('x');
+$('#close').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // 바깥 클릭으로 닫기
+
+// 필터 (기술 역량 / 프로젝트 공용)
+document.querySelectorAll('.filters').forEach(box => box.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll(box.dataset.target + ' [data-cat]').forEach(el => {
+    el.hidden = b.dataset.f !== 'all' && !el.dataset.cat.split(' ').includes(b.dataset.f);
+  });
+}));
+
+// 개발 프로그램
+const ST = {done: ['개발 완료', 'Completed'], improving: ['운영 · 개선 중', 'In use · Improving'], planning: ['기획 단계', 'Planning']};
+const shot = p => `<div class="shot">${p.img ? `<img src="${p.img}" alt="${p.name} screenshot" loading="lazy">` : icon('image') + T(['스크린샷 추가 예정', 'Screenshot coming soon'])}</div>`;
+const st = p => `<span class="st ${p.status}">${T(ST[p.status])}</span>`;
+$('#feat').innerHTML = PROGRAMS.filter(p => p.featured).map(p => `<div class="card feat reveal"><div>${st(p)}<h3 style="font-size:24px">${p.name}</h3><p>${T(p.desc)}</p><ul class="f">${p.features.map(f => `<li>${T(f)}</li>`).join('')}</ul>${chips(p.tech)}</div>${shot(p)}</div>`).join('');
+$('#progs').innerHTML = PROGRAMS.filter(p => !p.featured).map(p => `<div class="card reveal">${shot(p)}${st(p)}<h3>${p.name}</h3><p>${T(p.desc)}</p><ul class="f">${p.features.map(f => `<li>${T(f)}</li>`).join('')}</ul>${chips(p.tech)}</div>`).join('');
+
+// 기술교육
+$('#train').innerHTML = TRAINING.map(t => `<div>${icon(t.icon)}<p><b>${T(t.t)}</b><span>${T(t.d)}</span></p></div>`).join('');
+
+// 세계지도 — 대륙 윤곽(경도,위도)을 점으로 채운 도트맵. 태평양 중심 배치.
+const LAND = [
+  [[-168,66],[-140,70],[-110,72],[-85,70],[-78,62],[-64,60],[-56,52],[-66,44],[-75,35],[-81,25],[-90,29],[-97,26],[-97,18],[-88,16],[-83,9],[-78,8],[-86,13],[-95,16],[-105,20],[-110,24],[-117,32],[-124,40],[-124,48],[-135,58],[-152,60],[-165,60]],
+  [[-78,8],[-62,10],[-50,0],[-35,-7],[-39,-18],[-48,-27],[-58,-38],[-66,-46],[-70,-54],[-75,-48],[-72,-30],[-70,-18],[-80,-5]],
+  [[-9,37],[-9,43],[-1,44],[-4,48],[3,51],[8,54],[5,58],[10,64],[20,70],[40,67],[60,69],[80,73],[105,77],[130,72],[160,70],[180,66],[170,60],[160,52],[155,58],[142,54],[135,44],[129,36],[126,34],[122,39],[118,38],[121,31],[118,24],[109,21],[108,12],[104,9],[100,13],[99,8],[103,2],[98,8],[97,16],[91,22],[86,20],[80,15],[77,8],[73,17],[72,21],[67,25],[57,25],[52,28],[48,30],[51,24],[56,24],[59,22],[52,16],[44,12],[40,18],[35,28],[36,36],[27,37],[26,40],[23,38],[19,42],[13,45],[16,39],[12,42],[8,44],[3,43],[0,39],[-5,36]],
+  [[-6,35],[10,37],[20,32],[32,31],[37,20],[43,11],[51,11],[41,-2],[40,-15],[35,-24],[28,-33],[19,-34],[13,-18],[12,-5],[9,4],[-5,5],[-13,9],[-17,15],[-16,23],[-10,30]],
+  [[114,-22],[122,-17],[131,-12],[137,-16],[142,-11],[146,-19],[153,-27],[150,-37],[143,-38],[136,-34],[129,-32],[116,-34]],
+  [[130,32],[136,34],[141,37],[142,44],[145,44],[141,41],[139,37],[133,35]],
+  [[-5,50],[1,51],[-2,56],[-5,58],[-6,54]],
+  [[95,5],[105,-5],[115,-8],[120,-3],[117,4],[110,2],[104,1]]
+];
+const XY = (lon, lat) => [((lon - 150 + 540) % 360) / 360 * 1000, (78 - lat) / 138 * 480];
+const inside = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+let dots = '';
+for (let lat = 76; lat >= -56; lat -= 2.4) for (let lon = -179; lon < 180; lon += 2.4)
+  if (LAND.some(p => inside(lon, lat, p))) { const [x, y] = XY(lon, lat); dots += `M${x.toFixed(1)} ${y.toFixed(1)}h0`; }
+const home = PLACES.find(p => p.base), [hx, hy] = XY(home.lon, home.lat);
+$('#map').innerHTML = `<path d="${dots}" stroke="#555a62" stroke-width="3.2" stroke-linecap="round"/>` + PLACES.map(p => {
+  const [x, y] = XY(p.lon, p.lat), d = Math.hypot(x - hx, y - hy);
+  const arc = p.base ? '' : `<path d="M${hx} ${hy}Q${(x + hx) / 2} ${(y + hy) / 2 - d * .28} ${x} ${y}" fill="none" stroke="#ff5a2c" stroke-width="1.6" stroke-dasharray="5 5" opacity=".8"/>`;
+  return `${arc}<circle cx="${x}" cy="${y}" r="${p.base ? 7 : 5.5}" fill="${p.base ? '#f2f2f3' : '#ff5a2c'}"/><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${p.base ? '#f2f2f3' : '#ff5a2c'}" opacity=".35"/>
+    <text x="${x + p.lx}" y="${y + p.ly}" text-anchor="${p.anchor}"><tspan class="ko">${p.name[0]}</tspan><tspan class="en">${p.name[1]}</tspan></text>`;
+}).join('');
+$('#places').innerHTML = PLACES.map(p => `<li><i class="dot${p.base ? ' g' : ''}"></i><div><b>${T(p.name)}</b><span>${T(p.note)}</span></div></li>`).join('');
+
+// 연락처 (CONFIG 에 값이 있을 때만 버튼 표시)
+const safe = u => /^https:\/\//.test(u);
+$('#links').innerHTML =
+  (CONFIG.email ? `<a class="btn p" href="mailto:${CONFIG.email}">Email</a>` : '') +
+  (safe(CONFIG.github) ? `<a class="btn" href="${CONFIG.github}" target="_blank" rel="noopener">GitHub</a>` : '') +
+  (safe(CONFIG.linkedin) ? `<a class="btn" href="${CONFIG.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : '');
+
+// 정적 문구의 영문: data-en 속성 → ko/en 두 벌로 전개
+document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = T([el.innerHTML, el.dataset.en]); });
+
+// 언어 전환 (선택 기억)
+const root = document.documentElement, langBtn = $('#lang');
+function setLang(l) { root.dataset.lang = l; root.lang = l; langBtn.textContent = l === 'ko' ? 'EN' : '한국어'; try { localStorage.setItem('lang', l); } catch (e) {} }
+langBtn.onclick = () => setLang(root.dataset.lang === 'ko' ? 'en' : 'ko');
+try { setLang(localStorage.getItem('lang') || 'ko'); } catch (e) { setLang('ko'); }
+
+// 메뉴·버튼(#링크) 클릭 → 해당 섹션으로 스크롤 (주소 해시가 안 먹는 미리보기 환경에서도 동작)
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href'));
+  if (t) { e.preventDefault(); t.scrollIntoView(); }
+});
+
+// 맨 위로 버튼
+const topBtn = $('#top'); topBtn.innerHTML = icon('up');
+topBtn.onclick = () => scrollTo({top: 0});
+addEventListener('scroll', () => topBtn.classList.toggle('on', scrollY > 600), {passive: true});
+
+// 스크롤 등장 애니메이션
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .08});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>

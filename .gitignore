@@ -1,0 +1,8 @@
+# 공개용 파일만 올린다: 나머지(my_portal, Fastgo_Web, PDF 등)는 전부 제외
+*
+!.gitignore
+!index.html
+!img/
+!img/portal.png
+!img/report.png
+!img/agenda.png
