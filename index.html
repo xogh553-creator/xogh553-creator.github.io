@@ -4,230 +4,274 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정태호 · Drive & Automation Engineer</title>
-<meta name="description" content="Industrial Engineering × Software × AI — 산업 현장의 문제를 이해하고 소프트웨어로 해결하는 엔지니어 정태호의 포트폴리오">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<meta name="description" content="PLC 제어에서 드라이브 튜닝, 업무 프로그램 개발까지 — 엔지니어 정태호의 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#0a0a0b;--card:#131416;--card2:#191a1d;--line:#25272b;--text:#f2f2f3;--mute:#8e9299;--acc:#ff5a2c;--acc2:#ffb26b}
+/* ---------------------------------------------------------------
+   디자인 토큰
+   종이(paper) 위에 잉크(ink)와 오실로스코프 채널색 두 가지만 씁니다.
+   CH1 = 속도(signal 파랑), CH2 = 위치(amber)
+---------------------------------------------------------------- */
+:root{
+  --paper:#f4f6f7; --surface:#fff; --ink:#101820; --steel:#56616c; --rule:#d5dbe0; --rule-2:#e6eaed;
+  --signal:#1747e0; --amber:#d98a1c; --ok:#1f8a52;
+  --sans:"IBM Plex Sans KR",Pretendard,"Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --wrap:1180px; --gut:20px;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.7 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+img{display:block;max-width:100%}
 [data-lang=ko] .en,[data-lang=en] .ko{display:none}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(10,10,11,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
-nav .logo{font-weight:800;letter-spacing:.08em;white-space:nowrap}nav .logo i{color:var(--acc);font-style:normal}
-nav ul{display:flex;gap:20px;list-style:none;font-size:14px;color:var(--mute);margin-left:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.logo{font-weight:700;letter-spacing:.06em;font-size:15px;white-space:nowrap}
+nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-size:14px;color:var(--steel);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 nav ul::-webkit-scrollbar{display:none}
-nav a:hover{color:var(--text)}
-#lang{border:1px solid var(--line);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:700;white-space:nowrap}
-#lang:hover{border-color:var(--acc)}
+nav ul a:hover{color:var(--ink)}
+#lang{font-size:13px;font-weight:500;border:1px solid var(--rule);border-radius:6px;padding:4px 10px;white-space:nowrap;background:var(--surface)}
+#lang:hover{border-color:var(--ink)}
 
 /* hero */
-header{position:relative;padding:84px 0 70px;overflow:hidden}
-header:before{content:"";position:absolute;inset:0;background:radial-gradient(640px 360px at 88% 8%,rgba(255,90,44,.2),transparent 70%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/52px 52px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/52px 52px;opacity:.5;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)}
-.hero{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
-.tag{display:inline-block;font-size:12.5px;letter-spacing:.14em;color:var(--acc2);border:1px solid rgba(255,178,107,.35);border-radius:99px;padding:4px 14px;margin-bottom:20px}
-h1{font-size:clamp(34px,5.6vw,62px);line-height:1.14;font-weight:800;letter-spacing:-.03em}
-h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{margin-top:18px;font-size:15px;font-weight:600}.role span{color:var(--mute);font-weight:400}
-.lead{margin-top:14px;max-width:560px;color:var(--mute);font-size:clamp(15px,1.8vw,17.5px)}
-.cta{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
-.btn{padding:11px 19px;border-radius:10px;font-weight:600;font-size:14.5px;border:1px solid var(--line);background:var(--card);transition:.2s;display:inline-flex;gap:8px;align-items:center}
-.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn:hover{transform:translateY(-2px);border-color:var(--acc)}
-.venn text{fill:var(--text);font-weight:700;text-anchor:middle}
-.venn .c{fill-opacity:.1;stroke-width:1.6}
-.stats{position:relative;margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.stats div{background:var(--card);padding:20px 18px}
-.stats strong{display:block;font-size:clamp(20px,3vw,28px);font-weight:800}
-.stats div>span{font-size:13px;color:var(--mute)}
+.hero{padding:88px 0 0}
+.who{font-size:15px;color:var(--steel)}
+.who b{color:var(--ink);font-weight:500}
+h1{font-size:clamp(38px,6.4vw,76px);line-height:1.12;letter-spacing:-.035em;font-weight:700;margin:18px 0 28px;max-width:14em}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.lead{max-width:36em;color:var(--steel);font-size:17px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--rule);background:var(--surface);font-size:15px;font-weight:500;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover{background:#26313d}
 
-/* common */
-section{padding:88px 0;border-top:1px solid var(--line)}
-.eyebrow{font-size:12.5px;letter-spacing:.2em;color:var(--acc);font-weight:700}
-h2{font-size:clamp(25px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin:8px 0 12px}
-.sub{color:var(--mute);max-width:680px;margin-bottom:32px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.25s}
-.card h3{font-size:18px;margin-bottom:8px;line-height:1.35}
-.card p,.card li{font-size:14.5px;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.chips span{font-size:12px;padding:3px 10px;border-radius:99px;background:#1d1f23;color:#c6cad1;border:1px solid var(--line)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.filters button{font-size:13.5px;padding:7px 15px;border-radius:99px;border:1px solid var(--line);color:var(--mute);transition:.2s}
-.filters button.on{background:var(--text);color:#000;border-color:var(--text);font-weight:700}
-.ico{display:inline-flex;width:42px;height:42px;border-radius:11px;align-items:center;justify-content:center;background:rgba(255,90,44,.12);color:var(--acc);margin-bottom:14px}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.on{opacity:1;transform:none}
-[hidden]{display:none!important}
+/* 오실로스코프 패널 — 이 페이지의 주인공 */
+.scope{margin-top:56px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.scope-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule-2);font-size:13px;color:var(--steel)}
+.scope-head .ch{display:inline-flex;align-items:center;gap:8px}
+.scope-head .ch i{width:18px;height:3px;border-radius:2px;background:var(--signal)}
+.scope-head .ch.p i{background:var(--amber)}
+.scope-head .note{margin-left:auto}
+.scope svg{display:block;width:100%;height:auto}
+.scope svg *{vector-effect:non-scaling-stroke}
+.scope .grid line{stroke:var(--rule-2);stroke-width:1}
+.scope .grid line.axis{stroke:var(--rule)}
+.scope .tr{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.scope .v{stroke:var(--signal)}
+.scope .p{stroke:var(--amber)}
+.scope .lbl{font:500 12px var(--sans);fill:var(--steel)}
+.scope .zone{fill:var(--signal);opacity:.05}
+.scope .cur{stroke:var(--ink);stroke-dasharray:3 4;opacity:.45}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-2)}
+.specs div{padding:18px 20px;border-right:1px solid var(--rule-2)}
+.specs div:last-child{border-right:0}
+.specs dt{font-size:13px;color:var(--steel)}
+.specs dd{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:2px}
 
-/* about */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.about .big{font-size:clamp(19px,2.4vw,24px);font-weight:600;line-height:1.55}
-.about .big b{color:var(--acc2)}
-.about p+p{margin-top:14px}.about .txt{color:var(--mute)}
-.flow{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.flow div{padding:22px;background:var(--card);border-right:1px solid var(--line)}.flow div:last-child{border:0}
-.flow small{color:var(--acc);font-weight:700;letter-spacing:.12em;font-size:12px}
-.flow h3{font-size:17px;margin:4px 0 6px}.flow p{font-size:14px;color:var(--mute)}
+/* 섹션: 왼쪽 제목 칼럼 + 오른쪽 내용 */
+section{padding:104px 0 0}
+.sec{display:grid;grid-template-columns:3fr 9fr;gap:40px}
+.sec-head{position:sticky;top:96px;align-self:start}
+.sec-head h2{font-size:28px;line-height:1.3;letter-spacing:-.02em;font-weight:700}
+.sec-head p{margin-top:10px;font-size:14px;color:var(--steel);max-width:20em}
+.sec-body{min-width:0}
+.big{font-size:clamp(20px,2.2vw,26px);line-height:1.55;letter-spacing:-.015em;font-weight:500;max-width:30em}
+.prose{margin-top:24px;color:var(--steel);max-width:38em}
+.prose p+p{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12.5px;line-height:1;padding:6px 8px;border-radius:4px;background:var(--rule-2);color:#33404c}
 
-/* expertise bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.bento,.proj,.progs,.certs,.side{grid-auto-rows:1fr} /* 같은 섹션의 카드는 모두 같은 크기 */
-.bento .card{grid-column:span 2}
-.bento .card small{font-size:11.5px;letter-spacing:.14em;color:var(--acc2);font-weight:700}
-.bento .card:hover{border-color:#3a3d43}
+/* 소개: 커리어 레이어 */
+.layers{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+.layers div{padding:18px 20px 0 0}
+.layers time{font-size:13px;color:var(--steel)}
+.layers h3{font-size:17px;margin:4px 0 6px}
+.layers p{font-size:14.5px;color:var(--steel)}
 
-/* projects */
-.proj{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
-.pc{grid-column:span 2;text-align:left;display:flex;flex-direction:column;cursor:pointer}
-.pc.drive{background:linear-gradient(140deg,#1d1512,var(--card) 55%);padding:28px}
-.pc.drive h3{font-size:21px}
-.pc:hover,.pc:focus-visible{border-color:var(--acc);transform:translateY(-3px);outline:0}
-.pc small{font-size:11.5px;letter-spacing:.12em;color:var(--acc2);font-weight:700;margin-bottom:6px}
-.pc .meta{font-size:13px;color:var(--mute);margin-bottom:8px}
-.pc .more{margin-top:auto;padding-top:16px;font-size:13px;color:var(--acc);font-weight:600}
-dialog{margin:auto;width:min(720px,calc(100% - 24px));max-height:88vh;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:0;overflow:auto}
-dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(4px)}
-.dlg{padding:30px}.dlg small{color:var(--acc2);font-weight:700;letter-spacing:.12em;font-size:12px}
-.dlg h3{font-size:24px;margin:4px 0 6px;padding-right:36px}.dlg .meta{color:var(--mute);font-size:14px}
-.dlg h4{font-size:13px;letter-spacing:.12em;color:var(--acc);margin:22px 0 8px}
-.dlg p,.dlg li{font-size:15px;color:#c9cdd3}.dlg ul{padding-left:18px}
-#close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:36px;height:36px;border-radius:50%;background:#26282c;display:flex;align-items:center;justify-content:center;z-index:2}
+/* 필터 */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:10px;background:var(--rule-2);margin-bottom:28px}
+.tabs button{font-size:14px;padding:7px 14px;border-radius:7px;color:var(--steel)}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(16,24,32,.08)}
 
-/* global */
-.global{display:grid;grid-template-columns:1.5fr .9fr;gap:28px;align-items:center}
-.map{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px}
+/* 기술 역량: 데이터시트처럼 행으로 */
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:12px 32px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.row-name{display:flex;gap:12px;align-items:flex-start}
+.row-name svg{color:var(--signal);margin-top:3px}
+.row-name h3{font-size:17px;line-height:1.45}
+.row-name small{display:block;font-size:13px;color:var(--steel);font-weight:400;margin-top:2px}
+.row p{color:var(--steel);font-size:15px}
+.row .chips{margin-top:12px}
+
+/* 프로젝트 */
+.group-title{font-size:15px;font-weight:700;margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+.group-title span{font-weight:400;color:var(--steel);font-size:13px}
+.drive-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:48px}
+.pcard{display:flex;flex-direction:column;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:24px;transition:border-color .15s}
+.pcard:hover{border-color:var(--ink)}
+.pcard .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--steel)}
+.pcard h3{font-size:20px;line-height:1.4;letter-spacing:-.01em;margin:10px 0 8px}
+.pcard p{font-size:15px;color:var(--steel);margin-bottom:16px}
+.pcard .chips{margin-top:auto}
+.pcard .open{margin-top:18px;font-size:14px;font-weight:500;color:var(--signal);display:inline-flex;align-items:center;gap:6px}
+.ptable{border-top:1px solid var(--ink)}
+.prow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:center;width:100%;text-align:left;padding:16px 4px;border-bottom:1px solid var(--rule);font-size:14.5px}
+.prow:hover{background:var(--surface)}
+.prow b{font-weight:500;font-size:15.5px}
+.prow span{color:var(--steel)}
+.prow .tech{font-size:13px}
+
+dialog{margin:auto;width:min(720px,calc(100% - 24px));max-height:88vh;border:1px solid var(--rule);border-radius:14px;background:var(--surface);color:var(--ink);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(16,24,32,.42);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .18s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.dlg{padding:32px}
+.dlg .meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--steel)}
+.dlg h3{font-size:24px;line-height:1.35;letter-spacing:-.015em;margin:8px 40px 4px 0}
+.dlg h4{font-size:14px;font-weight:700;margin:24px 0 8px;padding-top:16px;border-top:1px solid var(--rule-2)}
+.dlg p,.dlg li{font-size:15px;color:#33404c}
+.dlg ul{padding-left:18px}
+#close{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--rule-2);z-index:2}
+
+/* 해외 경험 */
+.global{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
 .map svg{display:block;width:100%}
-.map text{fill:var(--text);font-size:15px;font-weight:600}
-.loc{list-style:none}.loc li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
-.loc li:last-child{border:0}.loc b{display:block}.loc span{font-size:14px;color:var(--mute)}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);margin-top:8px;flex:none}.dot.g{background:#d0d3d8}
+.map text{fill:var(--ink);font:500 14px var(--sans)}
+.loc{list-style:none;border-top:1px solid var(--ink)}
+.loc li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.loc b{display:block;font-weight:500}
+.loc span{font-size:14px;color:var(--steel)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);margin-top:9px;flex:none}
+.dot.home{background:var(--ink)}
 
-/* programs */
-.feat{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden;margin-bottom:14px}
-.feat>div{padding:30px}
-.shot{background:repeating-linear-gradient(135deg,#17181b 0 14px,#1b1c20 14px 28px);display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;color:#5d626a;font-size:13px;min-height:180px;border-radius:10px;border:1px dashed #33363b}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;border-radius:10px;aspect-ratio:16/10}
-.feat .shot img{border-radius:0;aspect-ratio:auto}
-.feat .shot{border-radius:0;border:0;border-left:1px solid var(--line);min-height:300px;padding:0}
-.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.progs .card{display:flex;flex-direction:column}.progs .shot{margin-bottom:16px;min-height:150px}
-.st{display:inline-block;align-self:flex-start;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:6px;margin-bottom:8px}
-.st.done{background:rgba(80,200,120,.14);color:#6fdc98}.st.improving{background:rgba(255,178,107,.14);color:var(--acc2)}.st.planning{background:#24262a;color:#a9adb5}
-.card ul.f{padding-left:17px;margin-top:8px}
-.km{margin-top:14px;display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center}
-.dm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.dm span{font-size:13px;text-align:center;padding:12px 6px;border:1px solid var(--line);border-radius:9px;background:#17181b;color:#c6cad1}
+/* 개발 프로그램 */
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-bottom:14px}
+.feature .shot{border-radius:0;border:0;border-right:1px solid var(--rule-2);aspect-ratio:auto;min-height:320px}
+.feature .txt{padding:28px}
+.feature h3{font-size:24px;letter-spacing:-.015em;margin:6px 0 10px}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tool{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.tool .txt{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.tool h3{font-size:16.5px;line-height:1.4;margin:6px 0 6px}
+.tool p,.feature p{font-size:14.5px;color:var(--steel)}
+.tool ul,.feature ul{margin:10px 0 14px;padding-left:16px;font-size:14px;color:#33404c}
+.tool .chips{margin-top:auto}
+.shot{aspect-ratio:16/10;background:var(--rule-2);display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;color:#8a95a0;font-size:13px;border-bottom:1px solid var(--rule-2)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--steel)}
+.status:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.status.improving:before{background:var(--signal)}
+.status.planning:before{background:transparent;border:1.5px solid var(--steel)}
+.km{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:28px;border:1px dashed var(--rule);border-radius:14px}
+.km h3{font-size:18px;margin:6px 0 8px}
+.km p{font-size:14.5px;color:var(--steel)}
+.dm{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;align-self:center}
+.dm span{background:var(--paper);font-size:13.5px;text-align:center;padding:14px 6px}
 
-/* ai */
-.ai{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px}
-.ai blockquote{font-size:clamp(20px,2.6vw,27px);font-weight:700;line-height:1.5;border-left:3px solid var(--acc);padding-left:20px}
-.steps{list-style:none;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;padding:15px 0;border-bottom:1px solid var(--line)}
-.steps li:before{content:"0" counter(s);color:var(--acc);font-weight:800;font-size:14px;padding-top:2px}
-.steps b{display:block}.steps span{font-size:14px;color:var(--mute)}
-.steps li:last-child{border:0}.steps li.v b{color:var(--acc2)}
+/* AI */
+.ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ai blockquote{font-size:clamp(20px,2.2vw,25px);line-height:1.55;font-weight:500;letter-spacing:-.015em}
+.ai .chips{margin-top:20px}
+.steps{list-style:none;counter-reset:s;border-top:1px solid var(--ink)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px 1fr;padding:14px 0;border-bottom:1px solid var(--rule)}
+.steps li:before{content:counter(s);font-size:13px;color:var(--steel);padding-top:2px}
+.steps b{display:block;font-weight:500}
+.steps span{font-size:14px;color:var(--steel)}
+.steps li.v b{color:var(--signal)}
 
-/* training */
-.train{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
-.train div{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.train svg{color:var(--acc);margin-top:2px}.train b{display:block}.train span{font-size:14px;color:var(--mute)}
+/* 기술교육 */
+.train{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--ink)}
+.train div{display:flex;gap:14px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.train svg{color:var(--signal);margin-top:3px}
+.train b{display:block;font-weight:500}
+.train span{font-size:14px;color:var(--steel)}
 
-/* timeline */
-.tl{position:relative;padding-left:26px}
-.tl:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
-.job{position:relative;margin-bottom:38px}
-.job:before{content:"";position:absolute;left:-26px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
-.job.now:before{background:var(--acc);box-shadow:0 0 0 6px rgba(255,90,44,.18)}
-.job time{font-size:13px;color:var(--acc2);font-weight:600}
-.job .era{font-size:11px;letter-spacing:.14em;font-weight:700;color:#000;background:var(--acc2);border-radius:5px;padding:1px 7px;margin-left:8px}
-.job .era.g{background:#3a3d43;color:#d6d9de}
-.job h3{font-size:20px;margin:2px 0}.job h3 small{font-size:14px;color:var(--mute);font-weight:400;margin-left:6px}
-.job>p{color:var(--mute);font-size:15px}
-details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:10px}
-summary{cursor:pointer;padding:12px 16px;font-size:14.5px;font-weight:600}
-details ul{list-style:none;padding:0 16px 14px}
-details li{font-size:14px;color:var(--mute);padding:8px 0;border-top:1px solid var(--line)}details li b{color:var(--text);font-weight:600}
+/* 경력 */
+.jobs{border-top:1px solid var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--rule)}
+.job time{font-size:14px;color:var(--steel)}
+.job .track{display:block;font-size:13px;margin-top:4px;color:var(--steel)}
+.job.now .track{color:var(--signal);font-weight:500}
+.job h3{font-size:19px;line-height:1.4}
+.job h3 small{font-size:14px;color:var(--steel);font-weight:400;margin-left:8px}
+.job p{color:var(--steel);font-size:15px;margin-top:4px}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:14px;font-weight:500;color:var(--signal);width:max-content}
+details ul{list-style:none;margin-top:8px}
+details li{font-size:14px;color:var(--steel);padding:8px 0;border-top:1px solid var(--rule-2)}
+details li b{color:var(--ink);font-weight:500}
 
-/* certs */
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.certs h3{font-size:13px;letter-spacing:.14em;color:var(--acc);margin-bottom:10px}
-.certs li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--text)}
-.certs li>span{color:var(--mute);font-size:13px;white-space:nowrap}
+/* 자격 */
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.certs h3{font-size:14px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.certs ul{list-style:none}
+.certs li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
+.certs li>span{color:var(--steel);font-size:13px;white-space:nowrap}
 
-/* side */
-.side{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.side div{border:1px solid var(--line);border-radius:12px;padding:16px}
-.side b{display:block;font-size:15px}.side span{font-size:13px;color:var(--mute)}
+/* 사이드 */
+.side{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px}
+.side span{color:var(--steel)}
 
-footer{padding:80px 0 46px;border-top:1px solid var(--line);text-align:center}
-footer p{color:var(--mute)}footer .cta{justify-content:center}
-footer small{display:block;margin-top:44px;color:#565a61;font-size:12.5px}
-#top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:.25s;z-index:15}
+/* 연락처 */
+footer{padding:120px 0 48px}
+.contact{border-top:2px solid var(--ink);padding-top:32px;display:grid;grid-template-columns:3fr 9fr;gap:40px}
+.contact h2{font-size:28px;letter-spacing:-.02em}
+.mail{font-size:clamp(28px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.2;color:var(--ink);border-bottom:3px solid var(--signal);display:inline-block;word-break:break-all}
+.mail:hover{color:var(--signal)}
+.contact p{color:var(--steel);margin-bottom:20px}
+footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
+#top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
 #top.on{opacity:1;pointer-events:auto}
 
 @media(max-width:980px){
-  .bento .card,.bento .card.w,.pc,.pc.drive{grid-column:span 3}
-  .progs{grid-template-columns:1fr 1fr}.side{grid-template-columns:repeat(3,1fr)}
+  .sec,.contact{grid-template-columns:1fr;gap:20px}
+  .sec-head{position:static}
+  .tools{grid-template-columns:1fr 1fr}
+  .feature{grid-template-columns:1fr}
+  .feature .shot{border-right:0;border-bottom:1px solid var(--rule-2);min-height:0;aspect-ratio:16/10}
 }
-@media(max-width:760px){
-  .hero,.about,.global,.feat,.km,.ai,.train{grid-template-columns:1fr}
-  .venn{max-width:340px;margin:0 auto}
-  header{padding:56px 0 50px}section{padding:60px 0}
-  .stats{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow div{border-right:0;border-bottom:1px solid var(--line)}
-  .bento .card,.bento .card.w,.pc,.pc.drive{grid-column:span 6}
-  .bento,.proj,.progs,.certs{grid-auto-rows:auto}
-  .progs,.certs{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}
-  .feat .shot{border-left:0;border-top:1px solid var(--line);min-height:200px}
-  .map text{display:none}.btn{flex:1 1 40%;justify-content:center}
-  nav .wrap{gap:12px}nav ul{gap:14px;font-size:13px}
+@media(max-width:720px){
+  :root{--gut:16px}
+  .hero{padding-top:52px}
+  .hero-row{grid-template-columns:1fr;gap:24px}
+  .btn{flex:1 1 40%;justify-content:center}
+  .scope{margin-top:36px}
+  .scope .lbl{display:none}
+  .scope svg{height:190px}
+  h1{font-size:34px}
+  .specs{grid-template-columns:1fr 1fr}
+  .specs dd{font-size:18px}
+  .specs div:nth-child(2){border-right:0}
+  .specs div:nth-child(-n+2){border-bottom:1px solid var(--rule-2)}
+  section{padding-top:72px}
+  .layers,.row,.global,.ai,.train,.certs,.km,.job,.drive-grid,.tools{grid-template-columns:1fr}
+  .layers div{padding-right:0;padding-bottom:4px}
+  .prow{grid-template-columns:1fr 1fr;gap:4px 12px}
+  .prow b{grid-column:1/-1}
+  .prow .tech{grid-column:1/-1}
+  .map text{display:none}
+  nav .wrap{gap:14px}
+  nav ul{gap:14px;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-/* ===== 테마: Clean Light (시안 A) ===== */
-/* 공통: 하드코딩된 주황색을 테마 강조색으로 */
-.ico{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
-.job.now:before{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 20%,transparent)}
-.tag{color:var(--acc2);border-color:color-mix(in srgb,var(--acc2) 45%,transparent)}
-h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--acc)}
-#map path[stroke-dasharray]{stroke:var(--acc)}
-#map circle[fill="#ff5a2c"]{fill:var(--acc)}
-#map circle[stroke="#ff5a2c"]{stroke:var(--acc)}
-.venn rect{stroke:var(--acc)}
-.dot{background:var(--acc)}
-#top{background:var(--acc)}
-/* 시안 A — Clean Light : 화이트 · 네이비 · 일렉트릭 블루 */
-:root{--bg:#f6f7f9;--card:#fff;--card2:#fff;--line:#e2e6ec;--text:#0e1726;--mute:#5b6576;--acc:#0057ff;--acc2:#0057ff}
-nav{background:rgba(246,247,249,.86)}
-header:before{background:radial-gradient(760px 420px at 85% 0%,rgba(0,87,255,.11),transparent 70%),radial-gradient(500px 300px at 0% 100%,rgba(0,87,255,.05),transparent 70%);opacity:1;-webkit-mask-image:none;mask-image:none}
-.tag{background:#fff}
-.btn{background:#fff}.btn.p{color:#fff}
-.card{box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px -12px rgba(16,24,40,.08)}
-.chips span{background:#f1f4f8;color:#2c3648;border-color:#e2e6ec}
-.filters button{background:#fff}.filters button.on{background:var(--text);color:#fff;border-color:var(--text)}
-.pc.drive{background:linear-gradient(140deg,#edf3ff,#fff 60%)}
-.shot{background:repeating-linear-gradient(135deg,#f2f4f7 0 14px,#edf0f4 14px 28px);border-color:#d3d9e2;color:#8a93a3}
-.dm span{background:#f6f7f9;color:#2c3648}
-.job .era{background:var(--acc);color:#fff}.job .era.g{background:#e3e7ee;color:#3a4558}
-.st.done{background:#e6f6ec;color:#1b7a43}.st.improving{background:#e8efff;color:#0047d1}.st.planning{background:#eef0f3;color:#556070}
-.dlg p,.dlg li{color:#2c3648}#close{background:#eef0f3}
-footer small{color:#98a1ae}
-.venn circle:nth-of-type(1){fill:#0e1726;stroke:#0e1726}
-.venn circle:nth-of-type(2){fill:#0057ff;stroke:#0057ff}
-.venn circle:nth-of-type(3){fill:#00a3ff;stroke:#00a3ff}
-.venn rect{fill:#fff}
-#map path:first-child{stroke:#c7cdd6}
-#map circle[fill="#f2f2f3"]{fill:var(--text)}#map circle[stroke="#f2f2f3"]{stroke:var(--text)}
-.dot.g{background:var(--text)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}.scope .tr{animation:none!important;stroke-dashoffset:0!important}}
 </style>
 </head>
 <body id="home">
 
 <nav><div class="wrap">
-  <a class="logo" href="#home">JEONG TAEHO<i>.</i></a>
+  <a class="logo" href="#home">JEONG TAEHO</a>
   <ul>
     <li><a href="#about" data-en="About">소개</a></li>
     <li><a href="#expertise" data-en="Expertise">기술 역량</a></li>
@@ -241,131 +285,123 @@ footer small{color:#98a1ae}
 </div></nav>
 
 <!-- 1. HERO -->
-<header><div class="wrap">
-  <div class="hero">
-    <div>
-      <span class="tag">INDUSTRIAL ENGINEERING × SOFTWARE × AI</span>
-      <h1 data-en="I run motors on site,<br><em>and cut work with code.</em>">현장에서 모터를 돌리고,<br><em>코드로 일을 줄입니다.</em></h1>
-      <p class="role">정태호 Jeong Taeho <span>· Drive &amp; Automation Engineer</span></p>
-      <p class="lead" data-en="I started as a PLC control engineer and now handle sizing, tuning, commissioning and technical support for motors, gear units and inverters. I also design and build the software that removes repetitive work from the field and the office.">PLC 제어설계로 시작해, 지금은 모터·감속기·인버터의 사양 선정부터 튜닝, 시운전, 기술지원까지 맡고 있습니다. 현장과 사무실의 반복 업무는 직접 프로그램을 기획·개발해 해결합니다.</p>
-      <div class="cta">
-        <a class="btn p" href="#projects" data-en="Key Projects">주요 프로젝트</a>
-        <a class="btn" href="#software" data-en="Software">개발 프로그램</a>
-        <a class="btn" href="#expertise" data-en="Expertise">기술 역량</a>
-        <a class="btn" href="#career" data-en="Career &amp; Contact">경력 및 연락처</a>
-      </div>
+<header class="hero"><div class="wrap">
+  <p class="who"><b>정태호 Jeong Taeho</b> <span data-en="— Drive &amp; Automation Engineer">— Drive &amp; Automation Engineer</span></p>
+  <h1 data-en="I run motors on site,<br>and cut work with code.">현장에서 모터를 돌리고,<br>코드로 일을 줄입니다.</h1>
+  <div class="hero-row">
+    <p class="lead" data-en="I started as a PLC control engineer and now handle sizing, tuning, commissioning and technical support for motors, gear units and inverters. I also design and build the software that removes repetitive work from the field and the office.">PLC 제어설계로 시작해, 지금은 모터·감속기·인버터의 사양 선정부터 튜닝, 시운전, 기술지원까지 맡고 있습니다. 현장과 사무실의 반복 업무는 직접 프로그램을 기획·개발해 해결합니다.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects" data-en="See projects">프로젝트 보기</a>
+      <a class="btn" href="#software" data-en="See my tools">개발 프로그램</a>
+      <a class="btn" href="#contact" data-en="Contact">연락하기</a>
     </div>
-    <svg class="venn" viewBox="0 0 420 400" role="img" aria-label="PLC · Motor & Drive · Software & AI">
-      <circle class="c" cx="150" cy="140" r="118" fill="#e8e8ea" stroke="#e8e8ea"/>
-      <circle class="c" cx="270" cy="140" r="118" fill="#ff5a2c" stroke="#ff5a2c"/>
-      <circle class="c" cx="210" cy="250" r="118" fill="#ffb26b" stroke="#ffb26b"/>
-      <text x="112" y="112" font-size="17">PLC</text>
-      <text class="ko" x="112" y="134" font-size="14">산업자동화</text><text class="en" x="112" y="134" font-size="13">Factory Automation</text>
-      <text x="308" y="112" font-size="17">Motor &amp; Drive</text>
-      <text class="ko" x="308" y="134" font-size="14">현장 기술지원</text><text class="en" x="308" y="134" font-size="13">Field Support</text>
-      <text x="210" y="312" font-size="17">Software &amp; AI</text>
-      <text class="ko" x="210" y="334" font-size="14">업무자동화</text><text class="en" x="210" y="334" font-size="13">Work Automation</text>
-      <rect x="140" y="166" width="140" height="52" rx="12" fill="#0a0a0b" stroke="#ff5a2c"/>
-      <text x="210" y="188" font-size="15">Engineering</text><text x="210" y="207" font-size="13" style="font-weight:400">Problem Solver</text>
-    </svg>
   </div>
-  <div class="stats">
-    <div><strong>2020~</strong><span data-en="In control &amp; automation">제어·자동화 현장 경력</span></div>
-    <div><strong>PLC → Drive</strong><span data-en="From control logic to the drivetrain">제어 로직부터 구동부까지</span></div>
-    <div><strong data-en="US · IN · VN">미국 · 인도 · 베트남</strong><span data-en="Overseas project countries">해외 프로젝트 국가</span></div>
-    <div><strong data-en="6 in-house tools">업무 프로그램 6종</strong><span data-en="Planned and built by myself">직접 기획·개발</span></div>
-  </div>
+
+  <!-- 모션 프로파일: 가속(Jerk 제한) → 등속 → 감속 → 정위치. 튜닝 업무를 한 장면으로 보여주는 그래프 -->
+  <figure class="scope" aria-label="Motion profile: speed and position of a tuned axis">
+    <figcaption class="scope-head">
+      <span class="ch"><i></i><span data-en="CH1 Speed">CH1 속도</span></span>
+      <span class="ch p"><i></i><span data-en="CH2 Position">CH2 위치</span></span>
+      <span class="note" data-en="Jerk-limited ramp and settling to the target position">Jerk 제한 가감속과 목표 위치 정착</span>
+    </figcaption>
+    <svg id="scope" viewBox="0 0 1200 280" preserveAspectRatio="none" role="img" aria-hidden="true"></svg>
+    <dl class="specs">
+      <div><dt data-en="In control &amp; automation">제어·자동화 현장</dt><dd data-en="Since 2020">2020년부터</dd></div>
+      <div><dt data-en="Scope">업무 범위</dt><dd>PLC → Drive</dd></div>
+      <div><dt data-en="Overseas projects">해외 프로젝트</dt><dd data-en="US, India, Vietnam">미국, 인도, 베트남</dd></div>
+      <div><dt data-en="Tools built myself">직접 만든 업무 프로그램</dt><dd data-en="6 tools">6종</dd></div>
+    </dl>
+  </figure>
 </div></header>
 
 <!-- 2. ABOUT -->
-<section id="about"><div class="wrap">
-  <span class="eyebrow">ABOUT ME</span>
-  <h2 data-en="An engineer who understands the shop floor and solves with software">산업 현장의 문제를 이해하고, 소프트웨어로 해결하는 엔지니어</h2>
-  <div class="about reveal">
-    <p class="big" data-en="Not just a service engineer, not just a developer. I connect <b>control</b>, <b>drives</b> and <b>software</b> to solve one problem end to end.">서비스 엔지니어만도, 개발자만도 아닙니다. <b>제어</b>와 <b>구동</b>, <b>소프트웨어</b>를 이어 하나의 문제를 끝까지 해결합니다.</p>
-    <div class="txt">
+<section id="about"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="About">소개</h2></div>
+  <div class="sec-body">
+    <p class="big" data-en="Not just a service engineer, not just a developer. I connect control, drives and software to solve one problem end to end.">서비스 엔지니어만도, 개발자만도 아닙니다. 제어와 구동, 소프트웨어를 이어 하나의 문제를 끝까지 해결합니다.</p>
+    <div class="prose">
       <p data-en="I built my foundation writing PLC programs and HMI screens for display and battery equipment, and commissioning them on site. Today, in the engineering department of a global drive manufacturer, I size motors, gear units and inverters, tune them, and support customers through commissioning and troubleshooting.">디스플레이·2차전지 장비의 PLC 프로그램과 HMI를 개발하고 현장에서 시운전하며 기본기를 쌓았습니다. 현재는 글로벌 드라이브 제조사 한국법인 기술부에서 모터·감속기·인버터의 사양 선정과 튜닝, 시운전, 트러블슈팅을 담당합니다.</p>
       <p data-en="Because I know how the PLC thinks, I can read what the drive is doing — and because I write code, I turn what I learn into tools the whole team can use.">PLC가 어떻게 동작하는지 알기에 드라이브의 거동을 읽을 수 있고, 코드를 다루기에 그렇게 배운 것을 팀 전체가 쓰는 도구로 만듭니다.</p>
     </div>
-  </div>
-  <div class="flow reveal">
-    <div><small>01 · CONTROL</small><h3>Industrial Automation &amp; PLC</h3><p data-en="Control logic, HMI, communication and safety for production equipment.">생산 설비의 제어 로직, HMI, 통신, Safety.</p></div>
-    <div><small>02 · MOTION</small><h3>Drive &amp; Motion Control</h3><p data-en="Sizing, tuning and commissioning of motors, gear units and inverters.">모터·감속기·인버터의 선정, 튜닝, 시운전.</p></div>
-    <div><small>03 · SOFTWARE</small><h3>Software &amp; AI Automation</h3><p data-en="Tools built with Python, web tech and generative AI to remove repetitive work.">Python·웹·생성형 AI로 반복 업무를 없애는 도구 개발.</p></div>
+    <div class="layers">
+      <div><time>2020 — 2024</time><h3>Industrial Automation &amp; PLC</h3><p data-en="Control logic, HMI, communication and safety for production equipment.">생산 설비의 제어 로직, HMI, 통신, Safety.</p></div>
+      <div><time data-en="2024 — now">2024 — 현재</time><h3>Drive &amp; Motion Control</h3><p data-en="Sizing, tuning and commissioning of motors, gear units and inverters.">모터·감속기·인버터의 선정, 튜닝, 시운전.</p></div>
+      <div><time data-en="Alongside both">함께 해 온 일</time><h3>Software &amp; AI Automation</h3><p data-en="Tools built with Python, web tech and generative AI to remove repetitive work.">Python·웹·생성형 AI로 반복 업무를 없애는 도구 개발.</p></div>
+    </div>
   </div>
 </div></section>
 
 <!-- 3. EXPERTISE (데이터: SKILLS) -->
-<section id="expertise"><div class="wrap">
-  <span class="eyebrow">CORE EXPERTISE</span>
-  <h2 data-en="Skills, and what they solve in the field">기술과, 그 기술이 현장에서 해결하는 문제</h2>
-  <div class="filters" data-target="#skills">
-    <button class="on" data-f="all" data-en="All">전체</button>
-    <button data-f="drive">Drive &amp; Motion</button>
-    <button data-f="vendor">Drive Products</button>
-    <button data-f="plc">PLC &amp; FA</button>
-    <button data-f="sw">Software &amp; AI</button>
+<section id="expertise"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Expertise">기술 역량</h2><p data-en="What each skill solves in the field.">각 기술이 현장에서 무엇을 해결하는지 함께 적었습니다.</p></div>
+  <div class="sec-body">
+    <div class="tabs" data-target="#skills" role="group" aria-label="Filter skills">
+      <button class="on" data-f="all" data-en="All">전체</button>
+      <button data-f="drive">Drive &amp; Motion</button>
+      <button data-f="vendor">Drive Products</button>
+      <button data-f="plc">PLC &amp; FA</button>
+      <button data-f="sw">Software &amp; AI</button>
+    </div>
+    <div class="rows" id="skills"></div>
   </div>
-  <div class="bento" id="skills"></div>
 </div></section>
 
 <!-- 4. PROJECTS (데이터: PROJECTS) -->
-<section id="projects"><div class="wrap">
-  <span class="eyebrow">FEATURED PROJECTS</span>
-  <h2 data-en="Key industrial projects">주요 산업 프로젝트</h2>
-  <p class="sub" data-en="Recent drive engineering work and earlier PLC engineering work. Click a card for details.">최근의 Drive Engineering과 그 바탕이 된 PLC Engineering 프로젝트입니다. 카드를 누르면 상세 내용을 볼 수 있습니다.</p>
-  <div class="filters" data-target="#projlist">
-    <button class="on" data-f="all" data-en="All">전체</button>
-    <button data-f="drive">Drive Engineering</button>
-    <button data-f="plc">PLC Engineering</button>
-    <button data-f="overseas" data-en="Overseas">해외</button>
+<section id="projects"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Projects">주요 프로젝트</h2><p data-en="Recent drive engineering work and the PLC work it grew from. Select a project for details.">최근의 드라이브 엔지니어링과 그 바탕이 된 PLC 프로젝트입니다. 항목을 누르면 상세 내용이 열립니다.</p></div>
+  <div class="sec-body" id="projlist">
+    <div class="tabs" data-target="#projlist" role="group" aria-label="Filter projects">
+      <button class="on" data-f="all" data-en="All">전체</button>
+      <button data-f="drive">Drive Engineering</button>
+      <button data-f="plc">PLC Engineering</button>
+      <button data-f="overseas" data-en="Overseas">해외</button>
+    </div>
+    <div class="pgroup" data-group="drive"><h3 class="group-title">Drive Engineering <span data-en="2024 — now">2024 — 현재</span></h3><div class="drive-grid" id="driveList"></div></div>
+    <div class="pgroup" data-group="plc"><h3 class="group-title">PLC Engineering <span>2020 — 2024</span></h3><div class="ptable" id="plcList"></div></div>
   </div>
-  <div class="proj" id="projlist"></div>
 </div></section>
 
 <!-- 5. GLOBAL (데이터: PLACES) -->
-<section id="global"><div class="wrap">
-  <span class="eyebrow">GLOBAL EXPERIENCE</span>
-  <h2 data-en="Projects across borders">국경을 넘는 프로젝트</h2>
-  <div class="global reveal">
+<section id="global"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Overseas work">해외 경험</h2></div>
+  <div class="sec-body global">
     <div class="map"><svg id="map" viewBox="0 0 1000 480" role="img" aria-label="World map of project locations"></svg></div>
     <ul class="loc" id="places"></ul>
   </div>
 </div></section>
 
 <!-- 6. SOFTWARE (데이터: PROGRAMS) -->
-<section id="software"><div class="wrap">
-  <span class="eyebrow">SOFTWARE &amp; AUTOMATION</span>
-  <h2 data-en="Tools I planned and built myself">직접 기획하고 개발한 프로그램</h2>
-  <p class="sub" data-en="Repetitive work found in the field and the office, turned into tools the team actually uses.">현장과 사무실에서 반복되는 일을 발견하면, 팀이 실제로 쓰는 도구로 만듭니다.</p>
-  <div id="feat"></div>
-  <div class="progs" id="progs"></div>
-  <div class="card km reveal">
-    <div>
-      <span class="st planning" data-en="Planning">기획 단계</span>
-      <h3>Knowledge Management &amp; Process Improvement</h3>
-      <p data-en="Building a tool is only half the job. I am designing a user-experience survey for new hires using the support system, based on the DeLone &amp; McLean IS Success Model, to drive feedback-based improvements, work standardization and knowledge sharing.">프로그램을 만드는 데서 끝내지 않습니다. 신규 입사자의 업무지원 시스템 사용 경험을 조사하기 위해 DeLone &amp; McLean 정보시스템 성공모델을 검토해 설문을 설계하고, 사용자 피드백 기반의 개선과 업무 표준화, 기술 지식 공유로 이어가고 있습니다.</p>
-    </div>
-    <div class="dm">
-      <span data-en="System Quality">시스템 품질</span><span data-en="Information Quality">정보 품질</span><span data-en="Service Quality">서비스 품질</span>
-      <span data-en="Use">사용도</span><span data-en="User Satisfaction">사용자 만족도</span><span data-en="Net Benefits">순편익</span>
+<section id="software"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Tools I built">직접 만든 프로그램</h2><p data-en="Repetitive work found in the field and the office, turned into tools the team uses.">현장과 사무실에서 반복되는 일을 찾아, 팀이 실제로 쓰는 도구로 만들었습니다.</p></div>
+  <div class="sec-body">
+    <div id="feat"></div>
+    <div class="tools" id="progs"></div>
+    <div class="km">
+      <div>
+        <span class="status planning" data-en="Planning">기획 단계</span>
+        <h3>Knowledge Management &amp; Process Improvement</h3>
+        <p data-en="Building a tool is only half the job. I am designing a user-experience survey for new hires using the support system, based on the DeLone &amp; McLean IS Success Model, to drive feedback-based improvements, work standardization and knowledge sharing.">프로그램을 만드는 데서 끝내지 않습니다. 신규 입사자의 업무지원 시스템 사용 경험을 조사하기 위해 DeLone &amp; McLean 정보시스템 성공모델을 검토해 설문을 설계하고, 사용자 피드백 기반의 개선과 업무 표준화, 기술 지식 공유로 이어가고 있습니다.</p>
+      </div>
+      <div class="dm">
+        <span data-en="System Quality">시스템 품질</span><span data-en="Information Quality">정보 품질</span><span data-en="Service Quality">서비스 품질</span>
+        <span data-en="Use">사용도</span><span data-en="User Satisfaction">사용자 만족도</span><span data-en="Net Benefits">순편익</span>
+      </div>
     </div>
   </div>
 </div></section>
 
 <!-- 7. AI -->
-<section id="ai"><div class="wrap">
-  <span class="eyebrow">AI-POWERED ENGINEERING</span>
-  <h2 data-en="AI as an engineering tool">AI는 엔지니어의 도구입니다</h2>
-  <div class="ai reveal">
+<section id="ai"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="How I use AI">AI 활용</h2></div>
+  <div class="sec-body ai">
     <div>
       <blockquote data-en="I don't build AI models. I use generative AI, grounded in industrial automation expertise, to build things faster and solve real problems.">AI 모델을 만드는 사람이 아니라, 산업자동화 전문성 위에서 생성형 AI를 실제 업무와 프로그램 개발에 쓰는 엔지니어입니다.</blockquote>
-      <div class="chips" style="margin-top:24px"><span>ChatGPT</span><span>Claude · Claude Code</span><span>OpenAI Codex</span><span>AI API</span></div>
+      <div class="chips"><span>ChatGPT</span><span>Claude Code</span><span>OpenAI Codex</span><span>AI API</span></div>
     </div>
     <ol class="steps">
       <li><div><b data-en="Planning">프로그램 기획</b><span data-en="Turn a field problem into requirements and a UI concept.">현장의 문제를 요구사항과 화면 구성으로 정리합니다.</span></div></li>
       <li><div><b data-en="Building">코드 작성과 개선</b><span data-en="Write and refine code with Claude Code and Codex.">Claude Code, Codex로 코드를 작성하고 다듬습니다.</span></div></li>
-      <li><div><b data-en="Data &amp; documents">데이터 분석 · 문서 표준화</b><span data-en="Support technical data analysis and standardize technical documents.">기술 데이터 분석을 보조하고 기술문서를 표준화합니다.</span></div></li>
+      <li><div><b data-en="Data and documents">데이터 분석과 문서 표준화</b><span data-en="Support technical data analysis and standardize technical documents.">기술 데이터 분석을 보조하고 기술문서를 표준화합니다.</span></div></li>
       <li><div><b data-en="Automation">반복 업무 자동화</b><span data-en="Replace manual, repeated steps with programs.">사람이 반복하던 절차를 프로그램으로 대체합니다.</span></div></li>
       <li class="v"><div><b data-en="Engineer's verification">엔지니어의 직접 검증</b><span data-en="Everything AI produces is reviewed and verified by me before use.">AI가 만든 결과는 반드시 직접 검토하고 검증한 뒤 사용합니다.</span></div></li>
     </ol>
@@ -373,75 +409,79 @@ footer small{color:#98a1ae}
 </div></section>
 
 <!-- 8. TRAINING (데이터: TRAINING) -->
-<section id="training"><div class="wrap">
-  <span class="eyebrow">TECHNICAL TRAINING &amp; DOCUMENTATION</span>
-  <h2 data-en="Making complex technology easy to understand">복잡한 기술을 이해하기 쉽게</h2>
-  <p class="sub" data-en="Customer training and technical documents are part of the job — knowledge only matters when it reaches the person at the machine.">고객사 교육과 기술문서 제작도 업무의 일부입니다. 지식은 설비 앞에 선 사람에게 전달될 때 의미가 있습니다.</p>
-  <div class="train reveal" id="train"></div>
+<section id="training"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Training and documents">기술교육과 문서</h2><p data-en="Knowledge only matters when it reaches the person at the machine.">지식은 설비 앞에 선 사람에게 전달될 때 의미가 있습니다.</p></div>
+  <div class="sec-body"><div class="train" id="train"></div></div>
 </div></section>
 
 <!-- 9. CAREER -->
-<section id="career"><div class="wrap">
-  <span class="eyebrow">CAREER TIMELINE</span>
-  <h2 data-en="Career path">걸어온 길</h2>
-  <div class="tl" style="margin-top:28px">
-    <div class="job now reveal">
-      <time data-en="2024.04 — Present">2024.04 — 현재</time><span class="era">DRIVE ENGINEERING</span>
-      <h3><span data-en="Global drive manufacturer, Korea">글로벌 드라이브 제조사 한국법인</span> <small data-en="Engineering Department">기술부</small></h3>
-      <p data-en="Sizing of motors, gear units and inverters; parameter setup, tuning and commissioning; field and remote technical support; customer training; in-house tool development.">모터·감속기·인버터 사양 선정, 파라미터 설정·튜닝·시운전, 현장 및 원격 기술지원, 고객 기술교육, 사내 업무 프로그램 개발</p>
+<section id="career"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Career">경력</h2></div>
+  <div class="sec-body jobs">
+    <div class="job now">
+      <div><time data-en="2024.04 — Present">2024.04 — 현재</time><span class="track">Drive Engineering</span></div>
+      <div>
+        <h3><span data-en="Global drive manufacturer, Korea">글로벌 드라이브 제조사 한국법인</span><small data-en="Engineering Department">기술부</small></h3>
+        <p data-en="Sizing of motors, gear units and inverters; parameter setup, tuning and commissioning; field and remote technical support; customer training; in-house tool development.">모터·감속기·인버터 사양 선정, 파라미터 설정·튜닝·시운전, 현장 및 원격 기술지원, 고객 기술교육, 사내 업무 프로그램 개발</p>
+      </div>
     </div>
-    <div class="job reveal">
-      <time>2022.01 — 2024.03</time><span class="era g">PLC ENGINEERING</span>
-      <h3 data-en="Display equipment maker <small>Control Design Team</small>">디스플레이 장비 제조사 <small>제어설계팀</small></h3>
-      <p data-en="Mitsubishi PLC development, HMI design, demo machine development and commissioning, subcontractor management.">Mitsubishi PLC 프로그램 개발, HMI 작화, Demo기 개발 및 시운전, 외주관리</p>
-      <details><summary data-en="5 projects">프로젝트 5건</summary><ul>
-        <li><b data-en="Company S (Vietnam) — ELB ink sealing">S사 베트남 법인 ELB Ink Sealing</b> — <span data-en="automation spec, PLC program, commissioning">자동화 사양 협의, PLC 프로그램, 시운전</span></li>
-        <li><b data-en="PLC–device communication / PLC program standardization">PLC–대응기기 통신 / PLC 프로그램 표준화</b> — RS232 · RS485 · Socket</li>
-        <li><b data-en="Company S standard A/B Loader">S사 표준 A/B Loader</b> — <span data-en="PLC programming">PLC 프로그램 작성</span></li>
-        <li><b>Ink Sealing Demo</b> — Servo CAM, Servo Tuning, Vision Interface, GOT</li>
-        <li><b>Robot-PLC Demo</b> — <span data-en="planning, motor sizing, EPSON robot program and PLC interface">기획, 모터 사양 선정, EPSON 로봇 프로그램 및 PLC 통신</span></li>
-      </ul></details>
+    <div class="job">
+      <div><time>2022.01 — 2024.03</time><span class="track">PLC Engineering</span></div>
+      <div>
+        <h3 data-en="Display equipment maker<small>Control Design Team</small>">디스플레이 장비 제조사<small>제어설계팀</small></h3>
+        <p data-en="Mitsubishi PLC development, HMI design, demo machine development and commissioning, subcontractor management.">Mitsubishi PLC 프로그램 개발, HMI 작화, Demo기 개발 및 시운전, 외주관리</p>
+        <details><summary data-en="Show 5 projects">프로젝트 5건 보기</summary><ul>
+          <li><b data-en="Company S (Vietnam) — ELB ink sealing">S사 베트남 법인 ELB Ink Sealing</b> — <span data-en="automation spec, PLC program, commissioning">자동화 사양 협의, PLC 프로그램, 시운전</span></li>
+          <li><b data-en="PLC–device communication / PLC program standardization">PLC–대응기기 통신 / PLC 프로그램 표준화</b> — RS232, RS485, Socket</li>
+          <li><b data-en="Company S standard A/B Loader">S사 표준 A/B Loader</b> — <span data-en="PLC programming">PLC 프로그램 작성</span></li>
+          <li><b>Ink Sealing Demo</b> — Servo CAM, Servo Tuning, Vision Interface, GOT</li>
+          <li><b>Robot-PLC Demo</b> — <span data-en="planning, motor sizing, EPSON robot program and PLC interface">기획, 모터 사양 선정, EPSON 로봇 프로그램 및 PLC 통신</span></li>
+        </ul></details>
+      </div>
     </div>
-    <div class="job reveal">
-      <time>2020.06 — 2022.01</time><span class="era g">PLC ENGINEERING</span>
-      <h3 data-en="Control engineering company <small>Development Team</small>">제어 전문 엔지니어링사 <small>개발팀</small></h3>
-      <p data-en="PLC programs and HMI (GOT, Proface) for display and battery equipment; commissioning and production support.">디스플레이·2차전지 장비의 PLC 프로그램 개발과 HMI(GOT, Proface) 작화, 시운전 및 생산 대응</p>
-      <details><summary data-en="9 projects">프로젝트 9건</summary><ul>
-        <li><b data-en="Company C (China) — display oven equipment">중국 C사 디스플레이 Oven 설비</b> — <span data-en="spec review, HMI modification">장비 사양 파악, Touch 수정</span></li>
-        <li><b data-en="Company S — display lamination equipment">S사 디스플레이 라미네이션 설비</b> — Proface, CIM, RS485</li>
-        <li><b data-en="Company S (India) — autoclave retrofit">S사 인도 법인 Autoclave 개조</b> — CIM QUAL, Socket</li>
-        <li><b data-en="Urethane dispenser">우레탄 주입기</b> — <span data-en="3-axis servo program, HMI">3축 서보 프로그램, Touch 개발</span></li>
-        <li><b data-en="Company L — display CO Feeder &amp; 2-stage Turn">L사 디스플레이 CO Feeder &amp; 2단 Turn</b> — GOT</li>
-        <li><b data-en="Company V (China) — display 6G Half CF line">중국 V사 디스플레이 6G Half CF Line</b> — GOT, CIM</li>
-        <li><b data-en="Company S — battery back-end logistics line">S사 2차전지 후단물류 라인</b> — <span data-en="setup and production support">셋업 및 생산 대응</span></li>
-        <li><b data-en="Company L — display panel loader inverter unit">L사 디스플레이 Panel Loader 반전기</b> — PLC, ECS, Pilz Safety</li>
-        <li><b data-en="Company S — battery cell packing equipment">S사 2차전지 Cell Packing 설비</b> — GOT, Pilz Safety</li>
-      </ul></details>
+    <div class="job">
+      <div><time>2020.06 — 2022.01</time><span class="track">PLC Engineering</span></div>
+      <div>
+        <h3 data-en="Control engineering company<small>Development Team</small>">제어 전문 엔지니어링사<small>개발팀</small></h3>
+        <p data-en="PLC programs and HMI (GOT, Proface) for display and battery equipment; commissioning and production support.">디스플레이·2차전지 장비의 PLC 프로그램 개발과 HMI(GOT, Proface) 작화, 시운전 및 생산 대응</p>
+        <details><summary data-en="Show 9 projects">프로젝트 9건 보기</summary><ul>
+          <li><b data-en="Company C (China) — display oven equipment">중국 C사 디스플레이 Oven 설비</b> — <span data-en="spec review, HMI modification">장비 사양 파악, Touch 수정</span></li>
+          <li><b data-en="Company S — display lamination equipment">S사 디스플레이 라미네이션 설비</b> — Proface, CIM, RS485</li>
+          <li><b data-en="Company S (India) — autoclave retrofit">S사 인도 법인 Autoclave 개조</b> — CIM QUAL, Socket</li>
+          <li><b data-en="Urethane dispenser">우레탄 주입기</b> — <span data-en="3-axis servo program, HMI">3축 서보 프로그램, Touch 개발</span></li>
+          <li><b data-en="Company L — display CO Feeder &amp; 2-stage Turn">L사 디스플레이 CO Feeder &amp; 2단 Turn</b> — GOT</li>
+          <li><b data-en="Company V (China) — display 6G Half CF line">중국 V사 디스플레이 6G Half CF Line</b> — GOT, CIM</li>
+          <li><b data-en="Company S — battery back-end logistics line">S사 2차전지 후단물류 라인</b> — <span data-en="setup and production support">셋업 및 생산 대응</span></li>
+          <li><b data-en="Company L — display panel loader inverter unit">L사 디스플레이 Panel Loader 반전기</b> — PLC, ECS, Pilz Safety</li>
+          <li><b data-en="Company S — battery cell packing equipment">S사 2차전지 Cell Packing 설비</b> — GOT, Pilz Safety</li>
+        </ul></details>
+      </div>
     </div>
-    <div class="job reveal">
-      <time>2018.09 — 2019.02</time>
-      <h3 data-en="Semiconductor gas monitoring company">반도체 가스 모니터링 장비사</h3>
-      <p data-en="Installation and maintenance of gas monitoring systems (GMS) in semiconductor fabs, controller hook-up, technical sales.">반도체 Fab의 GMS·가스감지기 설치 및 유지보수, Controller Hook-up, 기술영업</p>
+    <div class="job">
+      <div><time>2018.09 — 2019.02</time><span class="track" data-en="Field service">현장 서비스</span></div>
+      <div>
+        <h3 data-en="Semiconductor gas monitoring company">반도체 가스 모니터링 장비사</h3>
+        <p data-en="Installation and maintenance of gas monitoring systems (GMS) in semiconductor fabs, controller hook-up, technical sales.">반도체 Fab의 GMS·가스감지기 설치 및 유지보수, Controller Hook-up, 기술영업</p>
+      </div>
     </div>
   </div>
 </div></section>
 
 <!-- 10. CERTIFICATIONS -->
-<section id="certs"><div class="wrap">
-  <span class="eyebrow">EDUCATION &amp; CERTIFICATIONS</span>
-  <h2 data-en="Education and certifications">학력 및 자격</h2>
-  <div class="certs reveal" style="margin-top:24px">
-    <div class="card"><h3>EDUCATION</h3><ul>
-      <li><div data-en="Myongji University<br>B.S. Electronic Engineering">명지대학교<br>전자공학과 학사</div><span>2011–2018</span></li>
+<section id="certs"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="Education and certificates">학력과 자격</h2></div>
+  <div class="sec-body certs">
+    <div><h3 data-en="Education">학력</h3><ul>
+      <li><div data-en="Myongji University, B.S. Electronic Engineering">명지대학교 전자공학과 학사</div><span>2011–2018</span></li>
       <li><div data-en="Robot club Signal Warrior — LabVIEW robot design, robot soccer">로봇동아리 시그널워리어 — LabVIEW 로봇 설계, 로봇축구 대회</div><span>2016–2017</span></li>
     </ul></div>
-    <div class="card"><h3>CERTIFICATIONS</h3><ul>
-      <li><div data-en="Engineer Electricity (전기기사)">전기기사</div><span>2019.05</span></li>
+    <div><h3 data-en="Certificates">자격</h3><ul>
+      <li><div data-en="Engineer Electricity">전기기사</div><span>2019.05</span></li>
       <li><div data-en="Gas Facility Safety Manager">가스사용시설안전관리자</div><span>2019.08</span></li>
       <li><div data-en="Computer Specialist Level 1">컴퓨터활용능력 1급</div><span>2016.10</span></li>
       <li><div data-en="TOEIC Speaking IH (150) (Expired)">TOEIC Speaking IH (150) (만료)</div><span>2024.01</span></li>
     </ul></div>
-    <div class="card"><h3>TRAINING</h3><ul>
+    <div><h3 data-en="Training">교육 이수</h3><ul>
       <li><div data-en="Hyundai Robotics — Robot operation (basic, intermediate)">현대로보틱스 로봇 조작교육 (초급·중급)</div><span>2022.07</span></li>
       <li><div data-en="Hyundai Robotics — Robot maintenance">현대로보틱스 로봇 보수교육</div><span>2022.08</span></li>
       <li><div data-en="Hyundai Robotics — Robot PLC &amp; HMI">현대로보틱스 로봇 PLC·HMI 교육</div><span>2022.12</span></li>
@@ -450,29 +490,31 @@ footer small{color:#98a1ae}
 </div></section>
 
 <!-- 11. SIDE -->
-<section id="side"><div class="wrap">
-  <span class="eyebrow">SIDE PROJECTS</span>
-  <h2 data-en="After hours" style="font-size:24px;margin-bottom:22px">퇴근 후에 만드는 것들</h2>
-  <div class="side reveal">
-    <div><b data-en="Saju app">사주 앱</b><span data-en="Four-pillars fortune reading">생년월일시 기반 사주 풀이</span></div>
-    <div><b data-en="Blood test app">혈액검사 앱</b><span data-en="Record and visualize results">검사 결과 기록 및 시각화</span></div>
-    <div><b data-en="Graph diary">그래프 일기</b><span data-en="A diary kept as graphs">하루를 그래프로 남기는 일기</span></div>
-    <div><b data-en="Personal web tools">개인 웹 프로그램</b><span data-en="Small tools for everyday use">일상에 필요한 도구 개발</span></div>
-    <div><b data-en="Drums">드럼</b><span data-en="Band and live performances">밴드 활동과 공연</span></div>
+<section id="side"><div class="wrap sec">
+  <div class="sec-head"><h2 data-en="After hours">퇴근 후에는</h2></div>
+  <div class="sec-body side">
+    <div><b data-en="Saju app">사주 앱</b> <span data-en="four-pillars reading">생년월일시 기반 사주 풀이</span></div>
+    <div><b data-en="Blood test app">혈액검사 앱</b> <span data-en="records and charts results">검사 결과 기록과 시각화</span></div>
+    <div><b data-en="Graph diary">그래프 일기</b> <span data-en="a diary kept as graphs">하루를 그래프로 남기는 일기</span></div>
+    <div><b data-en="Personal web tools">개인 웹 프로그램</b> <span data-en="small everyday tools">일상에 필요한 도구</span></div>
+    <div><b data-en="Drums">드럼</b> <span data-en="band and live shows">밴드 활동과 공연</span></div>
   </div>
 </div></section>
 
 <!-- 12. CONTACT -->
 <footer id="contact"><div class="wrap">
-  <span class="eyebrow">CONTACT</span>
-  <h2 data-en="Get in touch">연락처</h2>
-  <p data-en="Questions about drives, automation or the tools on this page are always welcome.">드라이브, 자동화, 그리고 이 페이지의 프로그램에 대한 이야기는 언제든 환영합니다.</p>
-  <div class="cta" id="links"></div>
-  <small>© Jeong Taeho · Drive &amp; Automation Engineer</small>
+  <div class="contact">
+    <h2 data-en="Contact">연락처</h2>
+    <div>
+      <p data-en="Questions about drives, automation or the tools on this page are always welcome.">드라이브, 자동화, 그리고 이 페이지의 프로그램에 대한 이야기는 언제든 환영합니다.</p>
+      <div id="links"></div>
+    </div>
+  </div>
+  <small>© Jeong Taeho — Drive &amp; Automation Engineer</small>
 </div></footer>
 
 <button id="top" aria-label="Back to top"></button>
-<dialog id="dlg"><button id="close" aria-label="Close"></button><div class="dlg" id="dlgbody"></div></dialog>
+<dialog id="dlg" aria-labelledby="dlgTitle"><button id="close" aria-label="Close"></button><div class="dlg" id="dlgbody"></div></dialog>
 
 <script>
 /* =====================================================================
@@ -655,6 +697,7 @@ const TRAINING = [
   {icon:'layers', t:['기술 매뉴얼 · 트러블슈팅 가이드','Manuals & troubleshooting guides'], d:['현장 엔지니어를 위한 정보 시각화와 문서화','Visualized information for field engineers']}
 ];
 
+
 /* ============================ 이하 동작 코드 ============================ */
 const $ = s => document.querySelector(s);
 const T = v => Array.isArray(v) ? `<span class="ko">${v[0]}</span><span class="en">${v[1]}</span>` : v;
@@ -671,60 +714,103 @@ const IC = {
   users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/>',
   layers:'<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
   image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
   up:'<path d="M12 19V5M5 12l7-7 7 7"/>', x:'<path d="M18 6L6 18M6 6l12 12"/>'
 };
 const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const chips = a => `<div class="chips">${a.map(t => `<span>${t}</span>`).join('')}</div>`;
 const li = a => `<ul>${a.map(x => `<li>${T(x)}</li>`).join('')}</ul>`;
 
-// 기술 역량
-$('#skills').innerHTML = SKILLS.map(s => `<div class="card reveal${s.w ? ' w' : ''}" data-cat="${s.cat}">
-  <span class="ico">${icon(s.icon)}</span><h3>${T(s.name)}</h3><p>${T(s.desc)}</p>${chips(s.tags)}</div>`).join('');
+/* ---- 히어로 오실로스코프: 가속(S커브) → 등속 → 감속 → 정위치(작은 오버슈트 후 정착) ---- */
+(function scope() {
+  const W = 1200, H = 280, top = 34, bot = 246, N = 600;
+  const s = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);            // Jerk 제한 램프 모양
+  const vAt = t => t < .08 ? 0 : t < .30 ? s((t - .08) / .22) : t < .56 ? 1 : t < .78 ? 1 - s((t - .56) / .22) : 0;
+  const v = [], p = []; let acc = 0;
+  for (let i = 0; i <= N; i++) { const t = i / N, vi = vAt(t); acc += vi; v.push(vi); p.push(acc); }
+  const pMax = acc;
+  const pts = (arr, f) => arr.map((y, i) => `${(i / N * W).toFixed(1)},${f(y, i / N).toFixed(1)}`).join(' ');
+  const vY = y => bot - y * (bot - top) * .55;
+  // 위치: 정지 직후 감쇠 진동으로 목표에 정착
+  const pY = (y, t) => { let n = y / pMax; if (t > .78) n += .035 * Math.exp(-(t - .78) * 26) * Math.sin((t - .78) * 70); return bot - n * (bot - top); };
+  let g = '';
+  for (let x = 0; x <= W; x += 60) g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
+  for (let y = 22; y <= H; y += 56) g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"${y === 246 ? ' class="axis"' : ''}/>`;
+  const X = t => t * W;
+  const lbl = (t, ko, en, y) => `<text class="lbl" x="${X(t) + 8}" y="${y}"><tspan class="ko">${ko}</tspan><tspan class="en">${en}</tspan></text>`;
+  $('#scope').innerHTML = `<g class="grid">${g}</g>
+    <rect class="zone" x="${X(.08)}" y="0" width="${X(.22)}" height="${H}"/>
+    <rect class="zone" x="${X(.56)}" y="0" width="${X(.22)}" height="${H}"/>
+    <line class="cur" x1="${X(.78)}" y1="0" x2="${X(.78)}" y2="${H}"/>
+    ${lbl(.08, '가속', 'Accel', 18)}${lbl(.30, '등속', 'Constant', 18)}${lbl(.56, '감속', 'Decel', 18)}${lbl(.78, '정위치', 'In position', 18)}
+    <polyline class="tr v" points="${pts(v, vY)}"/>
+    <polyline class="tr p" points="${pts(p, pY)}"/>`;
+  // 페이지 로드 때 한 번만 그려지는 모션 (reduced-motion 이면 생략)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    document.querySelectorAll('#scope .tr').forEach((el, i) => {
+      const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+      el.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1800, delay: 200 + i * 250, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    });
+})();
 
-// 프로젝트
+/* ---- 기술 역량: 데이터시트 행 ---- */
+const CAT = { drive: 'Drive & Motion', vendor: 'Drive Products', plc: 'PLC & FA', sw: 'Software & AI' };
+$('#skills').innerHTML = SKILLS.map(s => `<div class="row" data-cat="${s.cat}">
+  <div class="row-name">${icon(s.icon)}<h3>${T(s.name)}<small>${CAT[s.cat]}</small></h3></div>
+  <div><p>${T(s.desc)}</p>${chips(s.tags)}</div></div>`).join('');
+
+/* ---- 프로젝트: 드라이브는 카드, PLC는 표 ---- */
 const pName = p => CONFIG.anonymize && p.alias ? p.alias : p.title;
-const pMeta = p => [p.region, p.period, !CONFIG.anonymize && p.scale ? T(p.scale) : ''].filter(Boolean).join(' · ');
-$('#projlist').innerHTML = PROJECTS.map((p, i) => `<div class="card pc reveal ${p.cat[0]}" data-cat="${p.cat.join(' ')}" data-i="${i}" tabindex="0" role="button">
-  <small>${p.cat[0] === 'drive' ? 'DRIVE ENGINEERING' : 'PLC ENGINEERING'} · ${p.field.toUpperCase()}</small>
-  <h3>${T(pName(p))}</h3><div class="meta">${pMeta(p)}</div><p>${T(p.overview)}</p>${chips(p.tech.slice(0, 4))}
-  <span class="more">${T(['상세 보기 →', 'View details →'])}</span></div>`).join('');
+const pMeta = p => [p.region, p.period, !CONFIG.anonymize && p.scale ? T(p.scale) : ''].filter(Boolean).map(x => `<span>${x}</span>`).join('');
+const cards = [], rows = [];
+PROJECTS.forEach((p, i) => {
+  if (p.cat[0] === 'drive') cards.push(`<button class="pcard" data-cat="${p.cat.join(' ')}" data-i="${i}">
+    <span class="meta"><span>${p.field}</span>${pMeta(p)}</span>
+    <h3>${T(pName(p))}</h3><p>${T(p.overview)}</p>${chips(p.tech.slice(0, 4))}
+    <span class="open">${icon('plus')}${T(['상세 보기', 'View details'])}</span></button>`);
+  else rows.push(`<button class="prow" data-cat="${p.cat.join(' ')}" data-i="${i}">
+    <b>${T(pName(p))}</b><span>${p.region}</span><span>${p.period || ''}</span><span class="tech">${p.tech.join(', ')}</span></button>`);
+});
+$('#driveList').innerHTML = cards.join('');
+$('#plcList').innerHTML = rows.join('');
 const dlg = $('#dlg');
 function openProject(i) {
   const p = PROJECTS[i];
-  $('#dlgbody').innerHTML = `<small>${p.field.toUpperCase()}</small><h3>${T(pName(p))}</h3><div class="meta">${pMeta(p)}</div>
-    <h4>${T(['프로젝트 개요', 'OVERVIEW'])}</h4><p>${T(p.overview)}</p>
-    <h4>${T(['담당 업무', 'MY ROLE'])}</h4>${li(p.role)}
-    <h4>${T(['기술적 과제', 'TECHNICAL CHALLENGES'])}</h4>${li(p.challenge)}
-    <h4>${T(['적용 기술', 'TECHNOLOGIES'])}</h4>${chips(p.tech)}
-    <h4>${T(['수행 결과', 'OUTCOME'])}</h4><p>${T(p.result)}</p>`;
+  $('#dlgbody').innerHTML = `<div class="meta"><span>${p.field}</span>${pMeta(p)}</div><h3 id="dlgTitle">${T(pName(p))}</h3>
+    <h4>${T(['프로젝트 개요', 'Overview'])}</h4><p>${T(p.overview)}</p>
+    <h4>${T(['담당 업무', 'My role'])}</h4>${li(p.role)}
+    <h4>${T(['기술적 과제', 'Technical challenges'])}</h4>${li(p.challenge)}
+    <h4>${T(['적용 기술', 'Technologies'])}</h4>${chips(p.tech)}
+    <h4>${T(['수행 결과', 'Outcome'])}</h4><p>${T(p.result)}</p>`;
   dlg.showModal(); dlg.scrollTop = 0;
 }
-$('#projlist').addEventListener('click', e => { const c = e.target.closest('.pc'); if (c) openProject(c.dataset.i); });
-$('#projlist').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const c = e.target.closest('.pc'); if (c) { e.preventDefault(); openProject(c.dataset.i); } } });
+$('#projlist').addEventListener('click', e => { const c = e.target.closest('[data-i]'); if (c) openProject(c.dataset.i); });
 $('#close').innerHTML = icon('x');
 $('#close').onclick = () => dlg.close();
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // 바깥 클릭으로 닫기
 
-// 필터 (기술 역량 / 프로젝트 공용)
-document.querySelectorAll('.filters').forEach(box => box.addEventListener('click', e => {
+/* ---- 필터 (기술 역량 / 프로젝트 공용). 비는 그룹은 제목까지 숨김 ---- */
+document.querySelectorAll('.tabs').forEach(box => box.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  box.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll(box.dataset.target + ' [data-cat]').forEach(el => {
-    el.hidden = b.dataset.f !== 'all' && !el.dataset.cat.split(' ').includes(b.dataset.f);
-  });
+  box.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+  const scope = $(box.dataset.target);
+  scope.querySelectorAll('[data-cat]').forEach(el => { el.hidden = b.dataset.f !== 'all' && !el.dataset.cat.split(' ').includes(b.dataset.f); });
+  scope.querySelectorAll('.pgroup').forEach(g => { g.hidden = !g.querySelector('[data-cat]:not([hidden])'); });
 }));
 
-// 개발 프로그램
-const ST = {done: ['개발 완료', 'Completed'], improving: ['운영 · 개선 중', 'In use · Improving'], planning: ['기획 단계', 'Planning']};
-const shot = p => `<div class="shot">${p.img ? `<img src="${p.img}" alt="${p.name} screenshot" loading="lazy">` : icon('image') + T(['스크린샷 추가 예정', 'Screenshot coming soon'])}</div>`;
-const st = p => `<span class="st ${p.status}">${T(ST[p.status])}</span>`;
-$('#feat').innerHTML = PROGRAMS.filter(p => p.featured).map(p => `<div class="card feat reveal"><div>${st(p)}<h3 style="font-size:24px">${p.name}</h3><p>${T(p.desc)}</p><ul class="f">${p.features.map(f => `<li>${T(f)}</li>`).join('')}</ul>${chips(p.tech)}</div>${shot(p)}</div>`).join('');
-$('#progs').innerHTML = PROGRAMS.filter(p => !p.featured).map(p => `<div class="card reveal">${shot(p)}${st(p)}<h3>${p.name}</h3><p>${T(p.desc)}</p><ul class="f">${p.features.map(f => `<li>${T(f)}</li>`).join('')}</ul>${chips(p.tech)}</div>`).join('');
+/* ---- 개발 프로그램 ---- */
+const ST = { done: ['개발 완료', 'Completed'], improving: ['운영하며 개선 중', 'In use, improving'], planning: ['기획 단계', 'Planning'] };
+// 스크린샷이 없으면 이미지 칸 자체를 만들지 않음 (빈 회색 상자 방지)
+const shot = p => p.img ? `<div class="shot"><img src="${p.img}" alt="${p.name} screenshot" loading="lazy"></div>` : '';
+const st = p => `<span class="status ${p.status}">${T(ST[p.status])}</span>`;
+const feats = p => `<ul>${p.features.map(f => `<li>${T(f)}</li>`).join('')}</ul>`;
+$('#feat').innerHTML = PROGRAMS.filter(p => p.featured).map(p => `<article class="feature">${shot(p)}<div class="txt">${st(p)}<h3>${p.name}</h3><p>${T(p.desc)}</p>${feats(p)}${chips(p.tech)}</div></article>`).join('');
+$('#progs').innerHTML = PROGRAMS.filter(p => !p.featured).map(p => `<article class="tool">${shot(p)}<div class="txt">${st(p)}<h3>${p.name}</h3><p>${T(p.desc)}</p>${feats(p)}${chips(p.tech)}</div></article>`).join('');
 
-// 기술교육
+/* ---- 기술교육 ---- */
 $('#train').innerHTML = TRAINING.map(t => `<div>${icon(t.icon)}<p><b>${T(t.t)}</b><span>${T(t.d)}</span></p></div>`).join('');
 
-// 세계지도 — 대륙 윤곽(경도,위도)을 점으로 채운 도트맵. 태평양 중심 배치.
+/* ---- 세계지도 — 대륙 윤곽(경도,위도)을 점으로 채운 도트맵. 태평양 중심 ---- */
 const LAND = [
   [[-168,66],[-140,70],[-110,72],[-85,70],[-78,62],[-64,60],[-56,52],[-66,44],[-75,35],[-81,25],[-90,29],[-97,26],[-97,18],[-88,16],[-83,9],[-78,8],[-86,13],[-95,16],[-105,20],[-110,24],[-117,32],[-124,40],[-124,48],[-135,58],[-152,60],[-165,60]],
   [[-78,8],[-62,10],[-50,0],[-35,-7],[-39,-18],[-48,-27],[-58,-38],[-66,-46],[-70,-54],[-75,-48],[-72,-30],[-70,-18],[-80,-5]],
@@ -741,44 +827,41 @@ let dots = '';
 for (let lat = 76; lat >= -56; lat -= 2.4) for (let lon = -179; lon < 180; lon += 2.4)
   if (LAND.some(p => inside(lon, lat, p))) { const [x, y] = XY(lon, lat); dots += `M${x.toFixed(1)} ${y.toFixed(1)}h0`; }
 const home = PLACES.find(p => p.base), [hx, hy] = XY(home.lon, home.lat);
-$('#map').innerHTML = `<path d="${dots}" stroke="#555a62" stroke-width="3.2" stroke-linecap="round"/>` + PLACES.map(p => {
-  const [x, y] = XY(p.lon, p.lat), d = Math.hypot(x - hx, y - hy);
-  const arc = p.base ? '' : `<path d="M${hx} ${hy}Q${(x + hx) / 2} ${(y + hy) / 2 - d * .28} ${x} ${y}" fill="none" stroke="#ff5a2c" stroke-width="1.6" stroke-dasharray="5 5" opacity=".8"/>`;
-  return `${arc}<circle cx="${x}" cy="${y}" r="${p.base ? 7 : 5.5}" fill="${p.base ? '#f2f2f3' : '#ff5a2c'}"/><circle cx="${x}" cy="${y}" r="12" fill="none" stroke="${p.base ? '#f2f2f3' : '#ff5a2c'}" opacity=".35"/>
+$('#map').innerHTML = `<path d="${dots}" stroke="#c9d0d6" stroke-width="3.2" stroke-linecap="round"/>` + PLACES.map(p => {
+  const [x, y] = XY(p.lon, p.lat), d = Math.hypot(x - hx, y - hy), c = p.base ? '#101820' : '#1747e0';
+  const arc = p.base ? '' : `<path d="M${hx} ${hy}Q${(x + hx) / 2} ${(y + hy) / 2 - d * .28} ${x} ${y}" fill="none" stroke="#1747e0" stroke-width="1.5" stroke-dasharray="4 5" opacity=".7"/>`;
+  return `${arc}<circle cx="${x}" cy="${y}" r="${p.base ? 6.5 : 5}" fill="${c}"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${c}" opacity=".3"/>
     <text x="${x + p.lx}" y="${y + p.ly}" text-anchor="${p.anchor}"><tspan class="ko">${p.name[0]}</tspan><tspan class="en">${p.name[1]}</tspan></text>`;
 }).join('');
-$('#places').innerHTML = PLACES.map(p => `<li><i class="dot${p.base ? ' g' : ''}"></i><div><b>${T(p.name)}</b><span>${T(p.note)}</span></div></li>`).join('');
+$('#places').innerHTML = PLACES.map(p => `<li><i class="dot${p.base ? ' home' : ''}"></i><div><b>${T(p.name)}</b><span>${T(p.note)}</span></div></li>`).join('');
 
-// 연락처 (CONFIG 에 값이 있을 때만 버튼 표시)
+/* ---- 연락처 (CONFIG 에 값이 있을 때만 표시) ---- */
 const safe = u => /^https:\/\//.test(u);
 $('#links').innerHTML =
-  (CONFIG.email ? `<a class="btn p" href="mailto:${CONFIG.email}">Email</a>` : '') +
-  (safe(CONFIG.github) ? `<a class="btn" href="${CONFIG.github}" target="_blank" rel="noopener">GitHub</a>` : '') +
-  (safe(CONFIG.linkedin) ? `<a class="btn" href="${CONFIG.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : '');
+  (CONFIG.email ? `<a class="mail" href="mailto:${CONFIG.email}">${CONFIG.email}</a>` : '') +
+  ((safe(CONFIG.github) || safe(CONFIG.linkedin)) ? `<div class="actions" style="margin-top:28px">` +
+    (safe(CONFIG.github) ? `<a class="btn" href="${CONFIG.github}" target="_blank" rel="noopener">GitHub</a>` : '') +
+    (safe(CONFIG.linkedin) ? `<a class="btn" href="${CONFIG.linkedin}" target="_blank" rel="noopener">LinkedIn</a>` : '') + `</div>` : '');
 
-// 정적 문구의 영문: data-en 속성 → ko/en 두 벌로 전개
+/* ---- 정적 문구의 영문: data-en 속성 → ko/en 두 벌로 전개 ---- */
 document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = T([el.innerHTML, el.dataset.en]); });
 
-// 언어 전환 (선택 기억)
+/* ---- 언어 전환 (선택 기억) ---- */
 const root = document.documentElement, langBtn = $('#lang');
 function setLang(l) { root.dataset.lang = l; root.lang = l; langBtn.textContent = l === 'ko' ? 'EN' : '한국어'; try { localStorage.setItem('lang', l); } catch (e) {} }
 langBtn.onclick = () => setLang(root.dataset.lang === 'ko' ? 'en' : 'ko');
 try { setLang(localStorage.getItem('lang') || 'ko'); } catch (e) { setLang('ko'); }
 
-// 메뉴·버튼(#링크) 클릭 → 해당 섹션으로 스크롤 (주소 해시가 안 먹는 미리보기 환경에서도 동작)
+/* ---- 메뉴·버튼(#링크) → 해당 섹션으로 스크롤 (해시가 안 먹는 미리보기 환경 대비) ---- */
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]'), t = a && document.querySelector(a.getAttribute('href'));
   if (t) { e.preventDefault(); t.scrollIntoView(); }
 });
 
-// 맨 위로 버튼
+/* ---- 맨 위로 ---- */
 const topBtn = $('#top'); topBtn.innerHTML = icon('up');
-topBtn.onclick = () => scrollTo({top: 0});
-addEventListener('scroll', () => topBtn.classList.toggle('on', scrollY > 600), {passive: true});
-
-// 스크롤 등장 애니메이션
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), {threshold: .08});
-document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+topBtn.onclick = () => scrollTo({ top: 0 });
+addEventListener('scroll', () => topBtn.classList.toggle('on', scrollY > 600), { passive: true });
 </script>
 </body>
 </html>
