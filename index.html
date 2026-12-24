@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>정태호 · Drive & Automation Engineer</title>
 <meta name="description" content="PLC 제어에서 드라이브 튜닝, 업무 프로그램 개발까지 — 엔지니어 정태호의 포트폴리오">
+<link rel="canonical" href="https://xogh553-creator.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="정태호 · Drive &amp; Automation Engineer">
+<meta property="og:title" content="정태호 · Drive &amp; Automation Engineer">
+<meta property="og:description" content="PLC 제어에서 드라이브 튜닝, 업무 프로그램 개발까지 — 엔지니어 정태호의 포트폴리오">
+<meta property="og:url" content="https://xogh553-creator.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="정태호 · Drive &amp; Automation Engineer">
+<meta name="twitter:description" content="PLC 제어에서 드라이브 튜닝, 업무 프로그램 개발까지 — 엔지니어 정태호의 포트폴리오">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101820'/%3E%3Cpath d='M10 42 L24 42 L30 22 L38 50 L44 42 L54 42' fill='none' stroke='%23f4f6f7' stroke-width='5' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -40,7 +51,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
 nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-size:14px;color:var(--steel);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 nav ul::-webkit-scrollbar{display:none}
 nav ul a:hover{color:var(--ink)}
-#lang{font-size:13px;font-weight:500;border:1px solid var(--rule);border-radius:6px;padding:4px 10px;white-space:nowrap;background:var(--surface)}
+#lang{font-size:13px;font-weight:500;border:1px solid var(--rule);border-radius:6px;padding:4px 10px;min-height:40px;white-space:nowrap;background:var(--surface)}
 #lang:hover{border-color:var(--ink)}
 
 /* hero */
@@ -101,7 +112,7 @@ section{padding:104px 0 0}
 
 /* 필터 */
 .tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:10px;background:var(--rule-2);margin-bottom:28px}
-.tabs button{font-size:14px;padding:7px 14px;border-radius:7px;color:var(--steel)}
+.tabs button{font-size:14px;padding:7px 14px;min-height:40px;border-radius:7px;color:var(--steel)}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(16,24,32,.08)}
 
@@ -223,6 +234,16 @@ details li b{color:var(--ink);font-weight:500}
 /* 사이드 */
 .side{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px}
 .side span{color:var(--steel)}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;transition:top .15s}
+.skip:focus{top:12px}
+.side-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.side-card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:20px}
+.side-card h3{font-size:17px;line-height:1.45;margin:6px 0 6px}
+.side-card p{font-size:14.5px;color:var(--steel)}
+.side-card .go{margin-top:auto;padding-top:16px;font-size:14px;font-weight:500;color:var(--signal)}
+.side-card .go.muted{color:var(--steel);font-weight:400}
+a.side-card{transition:border-color .15s}
+a.side-card:hover{border-color:var(--ink)}
 
 /* 연락처 */
 footer{padding:120px 0 48px}
@@ -231,7 +252,7 @@ footer{padding:120px 0 48px}
 .mail{font-size:clamp(28px,5vw,56px);font-weight:700;letter-spacing:-.03em;line-height:1.2;color:var(--ink);border-bottom:3px solid var(--signal);display:inline-block;word-break:break-all}
 .mail:hover{color:var(--signal)}
 .contact p{color:var(--steel);margin-bottom:20px}
-footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
+footer small{display:block;margin-top:72px;color:#5f6b76;font-size:13px}
 #top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:15}
 #top.on{opacity:1;pointer-events:auto}
 
@@ -256,7 +277,7 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
   .specs div:nth-child(2){border-right:0}
   .specs div:nth-child(-n+2){border-bottom:1px solid var(--rule-2)}
   section{padding-top:72px}
-  .layers,.row,.global,.ai,.train,.certs,.km,.job,.drive-grid,.tools{grid-template-columns:1fr}
+  .layers,.row,.global,.ai,.train,.certs,.km,.job,.drive-grid,.tools,.side-cards{grid-template-columns:1fr}
   .layers div{padding-right:0;padding-bottom:4px}
   .prow{grid-template-columns:1fr 1fr;gap:4px 12px}
   .prow b{grid-column:1/-1}
@@ -269,6 +290,7 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
 </style>
 </head>
 <body id="home">
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 
 <nav><div class="wrap">
   <a class="logo" href="#home">JEONG TAEHO</a>
@@ -284,6 +306,7 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
   <button id="lang" aria-label="Switch language">EN</button>
 </div></nav>
 
+<main id="main">
 <!-- 1. HERO -->
 <header class="hero"><div class="wrap">
   <p class="who"><b>정태호 Jeong Taeho</b> <span data-en="— Drive &amp; Automation Engineer">— Drive &amp; Automation Engineer</span></p>
@@ -336,11 +359,11 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
   <div class="sec-head"><h2 data-en="Expertise">기술 역량</h2><p data-en="What each skill solves in the field.">각 기술이 현장에서 무엇을 해결하는지 함께 적었습니다.</p></div>
   <div class="sec-body">
     <div class="tabs" data-target="#skills" role="group" aria-label="Filter skills">
-      <button class="on" data-f="all" data-en="All">전체</button>
-      <button data-f="drive">Drive &amp; Motion</button>
-      <button data-f="vendor">Drive Products</button>
-      <button data-f="plc">PLC &amp; FA</button>
-      <button data-f="sw">Software &amp; AI</button>
+      <button class="on" data-f="all" aria-pressed="true" data-en="All">전체</button>
+      <button data-f="drive" aria-pressed="false">Drive &amp; Motion</button>
+      <button data-f="vendor" aria-pressed="false">Drive Products</button>
+      <button data-f="plc" aria-pressed="false">PLC &amp; FA</button>
+      <button data-f="sw" aria-pressed="false">Software &amp; AI</button>
     </div>
     <div class="rows" id="skills"></div>
   </div>
@@ -348,13 +371,13 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
 
 <!-- 4. PROJECTS (데이터: PROJECTS) -->
 <section id="projects"><div class="wrap sec">
-  <div class="sec-head"><h2 data-en="Projects">주요 프로젝트</h2><p data-en="Recent drive engineering work and the PLC work it grew from. Select a project for details.">최근의 드라이브 엔지니어링과 그 바탕이 된 PLC 프로젝트입니다. 항목을 누르면 상세 내용이 열립니다.</p></div>
+  <div class="sec-head"><h2 data-en="Selected projects">대표 프로젝트</h2><p data-en="Eleven representative cases: recent drive engineering work and the PLC work it grew from. Each case shows the problem, my role and the outcome. Select a project for details.">최근 드라이브 엔지니어링과 그 바탕이 된 PLC 프로젝트 중 대표 사례 11건입니다. 각 사례마다 문제, 담당 업무, 수행 결과를 적었습니다. 항목을 누르면 상세 내용이 열립니다.</p></div>
   <div class="sec-body" id="projlist">
     <div class="tabs" data-target="#projlist" role="group" aria-label="Filter projects">
-      <button class="on" data-f="all" data-en="All">전체</button>
-      <button data-f="drive">Drive Engineering</button>
-      <button data-f="plc">PLC Engineering</button>
-      <button data-f="overseas" data-en="Overseas">해외</button>
+      <button class="on" data-f="all" aria-pressed="true" data-en="All">전체</button>
+      <button data-f="drive" aria-pressed="false">Drive Engineering</button>
+      <button data-f="plc" aria-pressed="false">PLC Engineering</button>
+      <button data-f="overseas" aria-pressed="false" data-en="Overseas">해외</button>
     </div>
     <div class="pgroup" data-group="drive"><h3 class="group-title">Drive Engineering <span data-en="2024 — now">2024 — 현재</span></h3><div class="drive-grid" id="driveList"></div></div>
     <div class="pgroup" data-group="plc"><h3 class="group-title">PLC Engineering <span>2020 — 2024</span></h3><div class="ptable" id="plcList"></div></div>
@@ -372,7 +395,7 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
 
 <!-- 6. SOFTWARE (데이터: PROGRAMS) -->
 <section id="software"><div class="wrap sec">
-  <div class="sec-head"><h2 data-en="Tools I built">직접 만든 프로그램</h2><p data-en="Repetitive work found in the field and the office, turned into tools the team uses.">현장과 사무실에서 반복되는 일을 찾아, 팀이 실제로 쓰는 도구로 만들었습니다.</p></div>
+  <div class="sec-head"><h2 data-en="Tools I built">직접 만든 프로그램</h2><p data-en="Repetitive work found in the field and the office, turned into tools the team uses — so documents and procedures stay consistent whoever does the job.">현장과 사무실에서 반복되는 일을 찾아, 팀이 실제로 쓰는 도구로 만들었습니다. 누가 맡아도 문서와 절차가 같은 품질로 남도록 표준화하는 데 초점을 뒀습니다.</p></div>
   <div class="sec-body">
     <div id="feat"></div>
     <div class="tools" id="progs"></div>
@@ -479,7 +502,6 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
       <li><div data-en="Engineer Electricity">전기기사</div><span>2019.05</span></li>
       <li><div data-en="Gas Facility Safety Manager">가스사용시설안전관리자</div><span>2019.08</span></li>
       <li><div data-en="Computer Specialist Level 1">컴퓨터활용능력 1급</div><span>2016.10</span></li>
-      <li><div data-en="TOEIC Speaking IH (150) (Expired)">TOEIC Speaking IH (150) (만료)</div><span>2024.01</span></li>
     </ul></div>
     <div><h3 data-en="Training">교육 이수</h3><ul>
       <li><div data-en="Hyundai Robotics — Robot operation (basic, intermediate)">현대로보틱스 로봇 조작교육 (초급·중급)</div><span>2022.07</span></li>
@@ -492,14 +514,49 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
 <!-- 11. SIDE -->
 <section id="side"><div class="wrap sec">
   <div class="sec-head"><h2 data-en="After hours">퇴근 후에는</h2></div>
-  <div class="sec-body side">
-    <div><b data-en="Saju app">사주 앱</b> <span data-en="four-pillars reading">생년월일시 기반 사주 풀이</span></div>
-    <div><b data-en="Blood test app">혈액검사 앱</b> <span data-en="records and charts results">검사 결과 기록과 시각화</span></div>
-    <div><b data-en="Graph diary">그래프 일기</b> <span data-en="a diary kept as graphs">하루를 그래프로 남기는 일기</span></div>
-    <div><b data-en="Personal web tools">개인 웹 프로그램</b> <span data-en="small everyday tools">일상에 필요한 도구</span></div>
-    <div><b data-en="Drums">드럼</b> <span data-en="band and live shows">밴드 활동과 공연</span></div>
+  <div class="sec-body">
+    <div class="side-cards">
+      <a class="side-card" href="https://play.google.com/store/apps/details?id=com.mysticnumbers.sajuoracle" target="_blank" rel="noopener">
+        <span class="status" data-en="On Google Play">Google Play 출시</span>
+        <h3>My Lucky Numbers</h3>
+        <p data-en="A personal number reading based on birth date, time and the five elements.">생년월일시와 오행을 바탕으로 개인 숫자를 읽어주는 사주 앱입니다.</p>
+        <span class="go" data-en="Open on Google Play →">Google Play에서 보기 →</span>
+      </a>
+      <div class="side-card">
+        <span class="status improving" data-en="Early access on Google Play">Google Play 사전 체험판</span>
+        <h3 data-en="Graph Diary — a record kept in numbers">그래프 일기 - 숫자로 쓰는 기록장</h3>
+        <p data-en="Record the numbers you choose and see them as a graph. Currently in early access.">원하는 숫자를 기록하고 그래프로 확인하는 기록장입니다. 지금은 사전 체험판으로 운영 중입니다.</p>
+        <span class="go muted" data-en="Early access">사전 체험판</span>
+      </div>
+      <a class="side-card" href="https://xogh553-creator.github.io/day-by-day-web/" target="_blank" rel="noopener">
+        <span class="status" data-en="Web app">웹앱</span>
+        <h3>Day by Day</h3>
+        <p data-en="A web app I built for everyday use on my phone.">폰에서 매일 쓰려고 직접 만든 웹앱입니다.</p>
+        <span class="go" data-en="Open the web app →">웹앱 열기 →</span>
+      </a>
+      <div class="side-card">
+        <span class="status planning" data-en="Personal project">개인 프로젝트</span>
+        <h3 data-en="Blood test app">혈액검사 앱</h3>
+        <p data-en="Records blood test results and charts how they change over time.">검사 결과를 기록하고 변화 추이를 그래프로 확인하는 앱입니다.</p>
+        <span class="go muted" data-en="Not public">비공개</span>
+      </div>
+      <div class="side-card">
+        <span class="status planning" data-en="Personal tools">개인 도구</span>
+        <h3 data-en="Personal web tools">개인 웹 프로그램</h3>
+        <p data-en="Small tools for everyday needs, built as they come up.">일상에 필요한 작은 도구를 필요할 때마다 직접 만들어 씁니다.</p>
+        <span class="go muted" data-en="Built for my own use">직접 사용 중</span>
+      </div>
+      <div class="side-card">
+        <span class="status planning" data-en="Hobby">취미</span>
+        <h3 data-en="Drums">드럼</h3>
+        <p data-en="Band activities and live shows.">밴드 활동과 공연을 합니다.</p>
+        <span class="go muted" data-en="Band and live shows">밴드 · 공연</span>
+      </div>
+    </div>
   </div>
 </div></section>
+
+</main>
 
 <!-- 12. CONTACT -->
 <footer id="contact"><div class="wrap">
@@ -529,7 +586,7 @@ footer small{display:block;margin-top:72px;color:#8a95a0;font-size:13px}
    ===================================================================== */
 const CONFIG = {
   email: 'xogh554@naver.com',       // 예: 'name@example.com'  (비우면 버튼 숨김)
-  github: '',       // 예: 'https://github.com/아이디'
+  github: 'https://github.com/xogh553-creator',
   linkedin: '',     // 예: 'https://www.linkedin.com/in/아이디'
   anonymize: true // true 로 바꾸면 고객사명 → 익명 표기(alias), 설비 규모(scale) 숨김
 };
