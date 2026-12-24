@@ -22,8 +22,7 @@
 <style>
 /* ---------------------------------------------------------------
    디자인 토큰
-   종이(paper) 위에 잉크(ink)와 오실로스코프 채널색 두 가지만 씁니다.
-   CH1 = 속도(signal 파랑), CH2 = 위치(amber)
+   종이(paper) 위에 잉크(ink)와 파랑(signal), amber 두 가지만 씁니다.
 ---------------------------------------------------------------- */
 :root{
   --paper:#f4f6f7; --surface:#fff; --ink:#101820; --steel:#56616c; --rule:#d5dbe0; --rule-2:#e6eaed;
@@ -67,23 +66,14 @@ h1{font-size:clamp(38px,6.4vw,76px);line-height:1.12;letter-spacing:-.035em;font
 .btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.primary:hover{background:#26313d}
 
-/* 오실로스코프 패널 — 이 페이지의 주인공 */
-.scope{margin-top:56px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
-.scope-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--rule-2);font-size:13px;color:var(--steel)}
-.scope-head .ch{display:inline-flex;align-items:center;gap:8px}
-.scope-head .ch i{width:18px;height:3px;border-radius:2px;background:var(--signal)}
-.scope-head .ch.p i{background:var(--amber)}
-.scope-head .note{margin-left:auto}
-.scope svg{display:block;width:100%;height:auto}
-.scope svg *{vector-effect:non-scaling-stroke}
-.scope .grid line{stroke:var(--rule-2);stroke-width:1}
-.scope .grid line.axis{stroke:var(--rule)}
-.scope .tr{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
-.scope .v{stroke:var(--signal)}
-.scope .p{stroke:var(--amber)}
-.scope .lbl{font:500 12px var(--sans);fill:var(--steel)}
-.scope .zone{fill:var(--signal);opacity:.05}
-.scope .cur{stroke:var(--ink);stroke-dasharray:3 4;opacity:.45}
+/* 프로필 카드 */
+.profile-card{margin-top:56px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.profile-head{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:26px 28px}
+.profile-head h2{font-size:26px;line-height:1.3;letter-spacing:-.02em}
+.profile-head h2 span{font-size:16px;font-weight:500;color:var(--steel);letter-spacing:0;margin-left:8px}
+.profile-head p{margin-top:4px;color:var(--steel);font-size:15px}
+.profile-tags{display:flex;flex-wrap:wrap;gap:6px}
+.profile-tags span{font-size:13px;font-weight:500;line-height:1.3;padding:7px 11px;border-radius:999px;background:var(--rule-2);color:#24313d;white-space:nowrap}
 .specs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule-2)}
 .specs div{padding:18px 20px;border-right:1px solid var(--rule-2)}
 .specs div:last-child{border-right:0}
@@ -101,7 +91,7 @@ section{padding:104px 0 0}
 .prose{margin-top:24px;color:var(--steel);max-width:38em}
 .prose p+p{margin-top:12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{font-size:12.5px;line-height:1;padding:6px 8px;border-radius:4px;background:var(--rule-2);color:#33404c}
+.chips span{font-size:12.5px;line-height:1.35;padding:6px 8px;border-radius:4px;background:var(--rule-2);color:#33404c;max-width:100%;overflow-wrap:break-word}
 
 /* 소개: 커리어 레이어 */
 .layers{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
@@ -158,8 +148,12 @@ dialog[open]{animation:pop .18s ease-out}
 
 /* 해외 경험 */
 .global{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+.map{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:14px 10px 6px}
 .map svg{display:block;width:100%}
-.map text{fill:var(--ink);font:500 14px var(--sans)}
+.map text{fill:var(--ink);font:700 17px var(--sans);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:8px 10px 10px;font-size:13px;color:#33404c}
+.map-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--signal);margin-right:6px}
+.map-legend i.home{background:var(--ink)}
 .loc{list-style:none;border-top:1px solid var(--ink)}
 .loc li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule)}
 .loc b{display:block;font-weight:500}
@@ -189,7 +183,8 @@ dialog[open]{animation:pop .18s ease-out}
 .km h3{font-size:18px;margin:6px 0 8px}
 .km p{font-size:14.5px;color:var(--steel)}
 .dm{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;align-self:center}
-.dm span{background:var(--paper);font-size:13.5px;text-align:center;padding:14px 6px}
+.dm>span{background:var(--paper);font-size:13.5px;line-height:1.4;text-align:center;padding:14px 6px;display:flex;align-items:center;justify-content:center;min-height:58px;word-break:keep-all;overflow-wrap:break-word}
+.dm>span span{padding:0}
 
 /* AI */
 .ai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
@@ -268,9 +263,9 @@ footer small{display:block;margin-top:72px;color:#5f6b76;font-size:13px}
   .hero{padding-top:52px}
   .hero-row{grid-template-columns:1fr;gap:24px}
   .btn{flex:1 1 40%;justify-content:center}
-  .scope{margin-top:36px}
-  .scope .lbl{display:none}
-  .scope svg{height:190px}
+  .profile-card{margin-top:36px}
+  .profile-head{padding:22px 20px}
+  .profile-head h2{font-size:23px}
   h1{font-size:34px}
   .specs{grid-template-columns:1fr 1fr}
   .specs dd{font-size:18px}
@@ -282,11 +277,16 @@ footer small{display:block;margin-top:72px;color:#5f6b76;font-size:13px}
   .prow{grid-template-columns:1fr 1fr;gap:4px 12px}
   .prow b{grid-column:1/-1}
   .prow .tech{grid-column:1/-1}
-  .map text{display:none}
+  .map{padding:8px 2px 2px}
+  .map text{font-size:26px;stroke-width:6px}
+  .dm>span{font-size:13px;min-height:64px;padding:12px 4px}
+  .logo{font-size:13px;letter-spacing:.03em}
+  nav ul{mask-image:linear-gradient(to right,#000 82%,transparent);-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);padding-right:18px}
+  #lang{padding:4px 8px}
   nav .wrap{gap:14px}
   nav ul{gap:14px;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}.scope .tr{animation:none!important;stroke-dashoffset:0!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}dialog[open]{animation:none}}
 </style>
 </head>
 <body id="home">
@@ -320,21 +320,23 @@ footer small{display:block;margin-top:72px;color:#5f6b76;font-size:13px}
     </div>
   </div>
 
-  <!-- 모션 프로파일: 가속(Jerk 제한) → 등속 → 감속 → 정위치. 튜닝 업무를 한 장면으로 보여주는 그래프 -->
-  <figure class="scope" aria-label="Motion profile: speed and position of a tuned axis">
-    <figcaption class="scope-head">
-      <span class="ch"><i></i><span data-en="CH1 Speed">CH1 속도</span></span>
-      <span class="ch p"><i></i><span data-en="CH2 Position">CH2 위치</span></span>
-      <span class="note" data-en="Jerk-limited ramp and settling to the target position">Jerk 제한 가감속과 목표 위치 정착</span>
-    </figcaption>
-    <svg id="scope" viewBox="0 0 1200 280" preserveAspectRatio="none" role="img" aria-hidden="true"></svg>
+  <div class="profile-card">
+    <div class="profile-head">
+      <div>
+        <h2>정태호<span>Jeong Taeho</span></h2>
+        <p data-en="Drive &amp; Automation Engineer — PLC control, drive tuning, commissioning, and software tools">Drive &amp; Automation Engineer — PLC 제어, 드라이브 튜닝, 시운전, 업무 프로그램 개발</p>
+      </div>
+      <div class="profile-tags" aria-label="Core areas">
+        <span>PLC</span><span>Drive &amp; Motion</span><span data-en="Commissioning">시운전</span><span data-en="Software &amp; AI">소프트웨어·AI</span>
+      </div>
+    </div>
     <dl class="specs">
       <div><dt data-en="In control &amp; automation">제어·자동화 현장</dt><dd data-en="Since 2020">2020년부터</dd></div>
       <div><dt data-en="Scope">업무 범위</dt><dd>PLC → Drive</dd></div>
       <div><dt data-en="Overseas projects">해외 프로젝트</dt><dd data-en="US, India, Vietnam">미국, 인도, 베트남</dd></div>
       <div><dt data-en="Tools built myself">직접 만든 업무 프로그램</dt><dd data-en="6 tools">6종</dd></div>
     </dl>
-  </figure>
+  </div>
 </div></header>
 
 <!-- 2. ABOUT -->
@@ -388,7 +390,7 @@ footer small{display:block;margin-top:72px;color:#5f6b76;font-size:13px}
 <section id="global"><div class="wrap sec">
   <div class="sec-head"><h2 data-en="Overseas work">해외 경험</h2></div>
   <div class="sec-body global">
-    <div class="map"><svg id="map" viewBox="0 0 1000 480" role="img" aria-label="World map of project locations"></svg></div>
+    <div class="map"><svg id="map" viewBox="0 0 1000 480" role="img" aria-label="World map of project locations"></svg><div class="map-legend"><span><i class="home"></i><span data-en="Base (South Korea)">거점 (대한민국)</span></span><span><i></i><span data-en="Overseas project sites">해외 프로젝트 현장</span></span></div></div>
     <ul class="loc" id="places"></ul>
   </div>
 </div></section>
@@ -778,38 +780,6 @@ const icon = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]
 const chips = a => `<div class="chips">${a.map(t => `<span>${t}</span>`).join('')}</div>`;
 const li = a => `<ul>${a.map(x => `<li>${T(x)}</li>`).join('')}</ul>`;
 
-/* ---- 히어로 오실로스코프: 가속(S커브) → 등속 → 감속 → 정위치(작은 오버슈트 후 정착) ---- */
-(function scope() {
-  const W = 1200, H = 280, top = 34, bot = 246, N = 600;
-  const s = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);            // Jerk 제한 램프 모양
-  const vAt = t => t < .08 ? 0 : t < .30 ? s((t - .08) / .22) : t < .56 ? 1 : t < .78 ? 1 - s((t - .56) / .22) : 0;
-  const v = [], p = []; let acc = 0;
-  for (let i = 0; i <= N; i++) { const t = i / N, vi = vAt(t); acc += vi; v.push(vi); p.push(acc); }
-  const pMax = acc;
-  const pts = (arr, f) => arr.map((y, i) => `${(i / N * W).toFixed(1)},${f(y, i / N).toFixed(1)}`).join(' ');
-  const vY = y => bot - y * (bot - top) * .55;
-  // 위치: 정지 직후 감쇠 진동으로 목표에 정착
-  const pY = (y, t) => { let n = y / pMax; if (t > .78) n += .035 * Math.exp(-(t - .78) * 26) * Math.sin((t - .78) * 70); return bot - n * (bot - top); };
-  let g = '';
-  for (let x = 0; x <= W; x += 60) g += `<line x1="${x}" y1="0" x2="${x}" y2="${H}"/>`;
-  for (let y = 22; y <= H; y += 56) g += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"${y === 246 ? ' class="axis"' : ''}/>`;
-  const X = t => t * W;
-  const lbl = (t, ko, en, y) => `<text class="lbl" x="${X(t) + 8}" y="${y}"><tspan class="ko">${ko}</tspan><tspan class="en">${en}</tspan></text>`;
-  $('#scope').innerHTML = `<g class="grid">${g}</g>
-    <rect class="zone" x="${X(.08)}" y="0" width="${X(.22)}" height="${H}"/>
-    <rect class="zone" x="${X(.56)}" y="0" width="${X(.22)}" height="${H}"/>
-    <line class="cur" x1="${X(.78)}" y1="0" x2="${X(.78)}" y2="${H}"/>
-    ${lbl(.08, '가속', 'Accel', 18)}${lbl(.30, '등속', 'Constant', 18)}${lbl(.56, '감속', 'Decel', 18)}${lbl(.78, '정위치', 'In position', 18)}
-    <polyline class="tr v" points="${pts(v, vY)}"/>
-    <polyline class="tr p" points="${pts(p, pY)}"/>`;
-  // 페이지 로드 때 한 번만 그려지는 모션 (reduced-motion 이면 생략)
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    document.querySelectorAll('#scope .tr').forEach((el, i) => {
-      const L = el.getTotalLength(); el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
-      el.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }], { duration: 1800, delay: 200 + i * 250, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-    });
-})();
-
 /* ---- 기술 역량: 데이터시트 행 ---- */
 const CAT = { drive: 'Drive & Motion', vendor: 'Drive Products', plc: 'PLC & FA', sw: 'Software & AI' };
 $('#skills').innerHTML = SKILLS.map(s => `<div class="row" data-cat="${s.cat}">
@@ -884,10 +854,10 @@ let dots = '';
 for (let lat = 76; lat >= -56; lat -= 2.4) for (let lon = -179; lon < 180; lon += 2.4)
   if (LAND.some(p => inside(lon, lat, p))) { const [x, y] = XY(lon, lat); dots += `M${x.toFixed(1)} ${y.toFixed(1)}h0`; }
 const home = PLACES.find(p => p.base), [hx, hy] = XY(home.lon, home.lat);
-$('#map').innerHTML = `<path d="${dots}" stroke="#c9d0d6" stroke-width="3.2" stroke-linecap="round"/>` + PLACES.map(p => {
+$('#map').innerHTML = `<path d="${dots}" stroke="#7e93a8" stroke-width="4.4" stroke-linecap="round"/>` + PLACES.map(p => {
   const [x, y] = XY(p.lon, p.lat), d = Math.hypot(x - hx, y - hy), c = p.base ? '#101820' : '#1747e0';
-  const arc = p.base ? '' : `<path d="M${hx} ${hy}Q${(x + hx) / 2} ${(y + hy) / 2 - d * .28} ${x} ${y}" fill="none" stroke="#1747e0" stroke-width="1.5" stroke-dasharray="4 5" opacity=".7"/>`;
-  return `${arc}<circle cx="${x}" cy="${y}" r="${p.base ? 6.5 : 5}" fill="${c}"/><circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${c}" opacity=".3"/>
+  const arc = p.base ? '' : `<path d="M${hx} ${hy}Q${(x + hx) / 2} ${(y + hy) / 2 - d * .28} ${x} ${y}" fill="none" stroke="#1747e0" stroke-width="2.4" stroke-dasharray="5 5" opacity=".95"/>`;
+  return `${arc}<circle cx="${x}" cy="${y}" r="${p.base ? 8 : 6.5}" fill="${c}"/><circle cx="${x}" cy="${y}" r="14" fill="none" stroke="${c}" stroke-width="2.5" opacity=".5"/>
     <text x="${x + p.lx}" y="${y + p.ly}" text-anchor="${p.anchor}"><tspan class="ko">${p.name[0]}</tspan><tspan class="en">${p.name[1]}</tspan></text>`;
 }).join('');
 $('#places').innerHTML = PLACES.map(p => `<li><i class="dot${p.base ? ' home' : ''}"></i><div><b>${T(p.name)}</b><span>${T(p.note)}</span></div></li>`).join('');
